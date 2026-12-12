@@ -1,0 +1,415 @@
+S.No. AISHE Code Institute Name Type
+1 C-72398  JAWAHARLAL NEHRU COLLEGE OF TECHNOLOGY ENGINEERING REWA MP Affiliated College
+2 C-76120  ORIENTAL INSTITUTE OF PHARMACY PANBIHARI Affiliated College
+3 C-36271 "All Saints College of Technology, Jaipur Jabalpur, NH-12, Gandhi Nagar, Bhopal-462031 " Affiliated College
+4 C-36013 "B.M. College of Technology, Gokanya Khandwa Road, Indore452001" Affiliated College
+5 C-36171 "Bansal College of Pharmacy, Kokta Anand Nagar, Bhopal-462021" Affiliated College
+6 C-36285 "Bhagyoday Tirth Pharmacy College, Khurai Road, Karila, Sagar 470001" Affiliated College
+7 C-36173 "College of Pharmacy, IPS Academy, Rajendra Nagar, A.B. Road, Indore-452012" Affiliated College
+8 C-36305 "Government Engineering College, Gokulpur, Ranjhi Jabalpur, Jabalpur - 482001" Affiliated College
+9 C-35938 "Indore Institute of Pharmacy, Pithampur Road, Opp. IIM, Rau, Indore " Affiliated College
+10 C-35971 "Jai Narain College of Technology, New Chouksey Nagar, Berasia Road,Bhopal - 462038" Affiliated College
+11 C-36111 "Lakshmi Narain College of Pharmacy, Adampur, Raisen Road, Bhopal-462021" Affiliated College
+12 C-36009 "Lakshmi Narain College of Technology & Science, Kalchuri Nagar, Raisen Road, Bhopal-462021 " Affiliated College
+13 C-36022 "Lakshmi Narain College of Technology, Kalchuri Nagar, Raisen Road, Post Klua, Bhopal-462021" Affiliated College
+14 C-36063 "Mahakal Institute of Pharmaceutical Studies, Karcha farma, Behind Air Strip, Datana Station Road, Ujjain- 456010" Affiliated College
+15 C-35937 "Mahakal Institute of Technology & Management, Behind Air Strip, Dewas, Ujjain - 456446" Affiliated College
+16 C-35963 "Mahakal Institute of Technology,Karcha Farms Village Datana,  Behind Air Strip, Dewas Road, Ujjain-456006" Affiliated College
+17 C-36208 "Maharana Pratap College of Technology, Putli Ghar Road, Near Jiwaji University, Gwalior-474006" Affiliated College
+18 C-36016 "Malwa Institute of Technology, Village Nipani, Bypass Road, Opp, D.P.S., Indore   " Affiliated College
+19 C-35946 "Millennium College of Pharmacy, Nathu Barhkeda Road, Near Neelbad Chouraha, Bhopal  462011  " Affiliated College
+20 C-36122 "NRI Institute of Pharmacy, 2, Sajjan Singh Nagar, Opp. Patel Nagar, Raisen Road, Bhopal-462026" Affiliated College
+21 C-35952 "Radharaman College of Pharmacy, Fatehpur Dopra, Ratibad, Bhopal   " Affiliated College
+22 C-35994 "Rajeev Gandhi College of Pharmacy, Gram Salaiya, Via Danish Kunj, Kolar Road,  Bhopal  462042" Affiliated College
+23 C-36178 "Rewa College of Pharmacy, NH 7, Allahabad Road, Rathiri,  Rewa-486001" Affiliated College
+24 C-36033 "Rustamji Institute of Technology, Border Security Force (BSF) Academy, Tekanpur, Gwalior Affiliated College
+25 C-35991 "School of Computer and Electronics, IPS Academy, Rajendra Nagar, A.B. Road, Indore-452012 Affiliated College
+26 C-36055 "Scope College of Engineering, NH-12, Hoshangabad Road, Village Bhaironpur, Misrod Bhopal.-462026" Affiliated College
+27 C-35927 "Shri Ram College of Pharmacy, Infront of Narrow-Guage, Railway Station, Banmore, Morena, -476444 " Affiliated College
+28 C-36214 "TIT College of Pharmacy, Anand Nagar, Infront of Hathaikheda Dem, P.B. No. 24, Piplani, BHEL, Bhopal 462021" Affiliated College
+29 C-36101 "Truba Institute of Pharmacy, Karod-Gandhi Nagar By Pass Road Bhopal  462038" Affiliated College
+30 C-36192 "Ujjain Engineering College, Sanwer Road, Ujjain Affiliated College
+31 C-36061 "VNS Group of Institution,VNS Campus, Vidya Vihar, Nathu Barkheda, Neelbud, Bhopal-462044 Affiliated College
+32 C-74067 ADARSH MAHAVIDYALAYA Affiliated College
+33 C-68975 ADITYA COLLEGE OF MANAGEMENT Affiliated College
+34 C-63400 ADITYA COLLEGE OF PHARMACY Affiliated College
+35 C-71692 ADVANCE COLLEGE OF PHARMACY DATIA Affiliated College
+36 C-62228 AKHIL BHARTI COLLEGE OF PHARMACY Affiliated College
+37 C-64136 AMPLE DREAMS INSTITUTE OF EDUCATION PHARMACY Affiliated College
+38 C-52267 ANNIE INSTITUTE OF TECHNOLOGY AND RESEARCH CENTRE Affiliated College
+39 C-63366 ANSH COLLEGE OF PHARMACY GWALIOR Affiliated College
+40 C-72362 ANUSHASHAN INSTITUTE OF MANAGEMENT Affiliated College
+41 C-74621 ARNAV INSTITUTE OF PHARMACEUTICAL SCIENCES BHOPAL Affiliated College
+42 C-71516 ASTRAL INSTITUTE OF BUSINESS MANAGEMENT Affiliated College
+43 C-67233 AWADH  MADHAV COLLEGE OF PHARMACY Affiliated College
+44 C-71715 AYUSHMAN GROUP OF COLLEGE Affiliated College
+45 C-36156 Acropolis Institute of Pharmaceutical Education & Research, Khasra No. 283/3, Indore Bypass Road, Near manglya Square, Indore Affiliated College
+46 C-36237 Acropolis Institute of Technology & Research, Village Raukhedi, Khasra No. 144/3, Indore Bypass Road, Indore- 453771 Affiliated College
+47 C-36161 Adina Institute of Pharmaceutical Science, Opposite Bamhori Seed Farm, Bhopal Road, Sagar-470002 Affiliated College
+Gentle Reminder
+ Affiliated College (386)
+ Most Urgent Kind Request to All the mentioned below Institute Coordinator's, kindly upload the AISHE Survey data 2025-26 on the AISHE 
+portal at the earliest. The Last date of
+submission of the data on AISHE portal is 15th of December 2026. Kindly treat it as very urgent and fill it at the earliest.
+48 C-36024 All Saints College of Engineering, Gram Pipalner, Bhopal - 462036 Affiliated College
+49 C-36139 Alpine Institute of Technology,  Gram Chandesara, Dewas Road, Ujjain Affiliated College
+50 C-36264 B.M. College of Pharmaceutical Education and Research, Village Gokanya, Indore Khandwa Road, Indore 452001 Affiliated College
+51 C-35931 BADERIA GLOBAL INSTITUTE OF ENGINEERING AND MANAGEMENT, JABALPUR Affiliated College
+52 C-66382 BALAJI PHARMACY COLLEGE HAMA MAHOBA ROAD CHHATARPUR MP Affiliated College
+53 C-71704 BETWANCHAL COLLEGE OF PHARMACY Affiliated College
+54 C-51603 BHOPAL INSTITUTE OF TECHNOLOGY AND SCIENCE Affiliated College
+55 C-60114 BHOPAL INSTITUTE OF TECHNOLOGY and SCIENCE-PHARMACY Affiliated College
+56 C-51609 BHOPAL INSTITUTE OF TECHNOLOGY, BHOPAL Affiliated College
+57 C-73418 BKP COLLEGE DEORI     Affiliated College
+58 C-70125 BKP COLLEGE OF PHARMACY ,MALTHONE Affiliated College
+59 C-70212 BRD COLLEGE OF PHARMACY Affiliated College
+60 C-36065 Baba Loknath Indian Institute of Pharmacy Science and Research Centre, Chanatoriya, Bamhori Dudhar, Naya Kheda ,Post Siddhguaon, Sagar, M.P. Affiliated College
+61 C-61607 Babulal Tarabai Institute of Pharmaceutical Science Affiliated College
+62 C-36169 Babulal Tarabai Institute of Research & Technology, NH 26, Narsinghpur Road, Village Sironja,District Sagar Affiliated College
+63 C-36097 Bagula Mukhi College of Technology, Village-Mugalia Kot, Vidisha Road, Bhopal Affiliated College
+64 C-36228 Bansal College of Engineering, Mandideep Affiliated College
+65 C-36015 Bansal Institute of Research and Technology, Raisen Road, Kokta, Anand Nagar, Bhopal  - 462021 Affiliated College
+66 C-36108 Bansal Institute of Research, Technology and Science, Bhopal Affiliated College
+67 C-35986 Bansal Institute of Science & Technology, Raisen Road, Kokta, Anand Nagar, Bhopal  - 462021 Affiliated College
+68 C-35949 Bethesda Institute of Technology & Science, Gram Ratwai, (Chitora Road), Morar Cant Gwalior-474006 Affiliated College
+69 C-36027 Bhartiya Vidya Mandiar College of Pharmacy, Opp. Ashram Bapu Ashram, Shivpuri Link Road, Gwalior Affiliated College
+70 C-36020 Bhopal Institute of Technology & Management (BITM), Village Bangrasia, Bhojpur Road, Bhopal Affiliated College
+71 C-59869 CHAMELI DEVI INSTITUTE OF PHARMACY Affiliated College
+72 C-70210 CHETANA COLLEGE OF PHARMACY Affiliated College
+73 C-60039 CORPORATE INSTITUTE OF PHARMACY Affiliated College
+74 C-74688 CSU COLLAGE OF PHARMACY Affiliated College
+75 C-75398 CSU COLLEGE OF ENGINEERING AND TECHNOLOGY Affiliated College
+76 C-51005 Ch Dilip Singh Pharmacy College Affiliated College
+77 C-36096 Chamelidevi Group of Institutions, Gram Umrikheda, Near Toll Naka, Khandwa Road, Indore 452020 Affiliated College
+78 C-36292 Choradia Institute of Pharmacy, Gram Baroli, Sanwer Road, Indore - 452001 Affiliated College
+79 C-62067 Compfeeders Aisect College of Professional Studies Pharmacy College Indore Affiliated College
+80 C-36095 Corporate Institute of Science & Technology, Hataikheda, Near Patel Nagar, Raisen Road, Bhopal Affiliated College
+81 C-72112 DAKSH PHARMACY COLLEGE Affiliated College
+82 C-74169 DEPARTMENT OF PHARMACY, PRESTIGE INSTITUTE OF MANAGEMENT AND RESEARCH BHOPAL Affiliated College
+83 C-73315 DIVY JYOTI ENGINEERING COLLEGE    Affiliated College
+84 C-70627 DIVY JYOTI PHARMACY COLLEGE Affiliated College
+85 C-73763 DP COLLEGE OF PHARMACY    Affiliated College
+86 C-72205 DR BHAGAT SINGH RAI COLLEGE OF PHARMACY Affiliated College
+87 C-71723 DR BHAGAT SINGH RAI INSTITUTE OF TECHNOLOGY SEONI Affiliated College
+88 C-36091 Daksh Institute of Pharmaceutical Science, Near Vrandavanpuram, Nayapura Road, Chhatarpur Affiliated College
+89 C-55367 Devi ahilya college of pharmacy. Affiliated College
+90 C-36261 Dr. Shri R.M.S. Institute of Science & Technology College of Pharmacy, Bhanpura Dist - Mandsaur-458775 Affiliated College
+91 C-76173 EMINENCE COLLEGE OF PHARMACY Affiliated College
+92 C-62609 ENGINEERING COLLEGE NOWGONG Affiliated College
+93 C-60335 GLOBAL INSTITUTE OF ENGINEERING AND SCIENCE Affiliated College
+94 C-72363 GOMTI NANDAN INSTITUTE OF MANAGEMENT AND RESEARCH Affiliated College
+95 C-64138 GOVERNMENT POLYTECHNIC COLLEGE HOSHANGABAD MP Affiliated College
+96 C-64149 GOVERNMENT POLYTECHNIC COLLEGE JAWAD Affiliated College
+97 C-65397 GOVERNMENT POLYTECHNIC COLLEGE MANDLA Affiliated College
+98 C-52064 GOVERNMENT POLYTECHNIC COLLEGE SATNA Affiliated College
+99 C-62364 GOVERNMENT POLYTECHNIC COLLEGE UMARIA Affiliated College
+100 C-55046 GOVERNMENT WOMENS POLYTECHNIC COLLEGE JABALPUR Affiliated College
+101 C-65834 GOVT POLYTECHNIC COLLEGE BARELI Affiliated College
+102 C-52172 GOVT POLYTECHNIC COLLEGE JHABUA Affiliated College
+103 C-65395 GOVT POLYTECHNIC COLLEGE LATERI Affiliated College
+104 C-61445 GOVT POLYTECHNIC COLLEGE PANNA Affiliated College
+105 C-54815 GOVT POLYTECHNIC COLLEGE PAWAI Affiliated College
+106 C-52531 GOVT POLYTECHNIC COLLEGE SENDHWA Affiliated College
+107 C-36079 GRY INSTITUTE OF PHARMACY, BORWAN, KHARGONE Affiliated College
+108 C-76883 GURU RAMDAS KHALSA COLLEGE OF PHARMACY Affiliated College
+109 C-74940 GURUKUL BUSINESS SCHOOL, INDORE Affiliated College
+110 C-72976 GURUKUL SCHOOL OF PHARMACY Affiliated College
+111 C-53648 GYAN GANGA COLLEGE OF TECHNOLOGY, JABALPUR Affiliated College
+112 C-62888 GYANODAYA INSTITUTE OF PHARMACY Affiliated College
+113 C-71718 GYANVEER COLLEGE OF PHARMACY SAGAR Affiliated College
+114 C-36045 Girdhar Shiksha Evam Samaj Kalyan Samiti Group of Institutions, Village Bamulia, Thesil Goharganj, Mandeep, Bhopal Affiliated College
+115 C-61727 Globus College of Pharmacy Affiliated College
+116 C-52504 Govt womens polytechnic college,sehore Affiliated College
+117 C-57649 Govt. Geetanjali Girls P G College, Bhopal Affiliated College
+118 C-63152 Gracious College of Pharmacy Affiliated College
+119 C-36113 Gulab Kali Memorial College Of Pharmacy,Gora Road Chakghat,  Post-Chakghat, Teh.Teonthar Distt.Rewa- 486226 Affiliated College
+120 C-36251 Guru Ramdas Khalsa Institute of Science & Technology (Pharmacy), Kukrikheda, Barela, Jabalpur--483001 Affiliated College
+121 C-35978 Guru Ramdas Khalsa Institute of Science & Technology"MCA", Kukrikheda, Barela, Jabalpur-483001 Affiliated College
+122 C-35993 Guru Ramdas Khalsa Institute of Science & Technology, Barela,                 Jabalpur-482002" Affiliated College
+123 C-36073 Gurukul Institute of Pharmaceutical Science & Research, Gram Odpura, lashkar, Gwalior Affiliated College
+124 C-36255 Gwalior Institute of Information Technology, Near Police Station, Maharajpura, Gwalior Affiliated College
+125 C-53649 Gyan Ganga Institute of Technology & Sciences Affiliated College
+126 C-35943 Gyan Sagar College of Engineering, Village Seronja, Tehsil & District Sagar Affiliated College
+127 C-35997 Gyanodyaya Institute of Professional Studies,    Gram Kanwati Tehsil-District Neemuch (M.P.) Affiliated College
+128 C-76423 HINDUJA COLLEGE Affiliated College
+129 C-70213 HINDUPAT INSTITUTE OF PHARMACY RAGHOGARH Affiliated College
+130 C-71696 HITKARINI COLLEGE OF PHARMACY Affiliated College
+131 C-36288 IASSCOM Fortune Institute of Technology, Village Rasulia, Gosai, Ratibad, Bhopal Affiliated College
+132 C-74793 IASSCOM INSTITUTE OF PHARMACEUTICAL SCIENCES Affiliated College
+133 C-74115 IDEAS PHARMACY COLLEGE, GWALIOR Affiliated College
+134 C-35964 IES College of Technology, Kalikheda, Ratibad Main Road, Bhopal - 462044 Affiliated College
+135 C-62288 INDIRA INSTITUTE OF PROFESSIONAL STUDIES Affiliated College
+136 C-75884 INDORE INTERNATIONAL COLLEGE OF PHARMACY INDORE Affiliated College
+137 C-76298 INDORE INTERNATIONAL COLLEGE SAWER Affiliated College
+138 C-75910 INDORE INTERNATIONAL COLLEGE,DHAR Affiliated College
+139 C-74725 INTELLICON COLLEGE OF PHARMACEUTICAL SCIENCES BHOPAL Affiliated College
+140 C-36222 IPS Academy, School of Architecture, Indore Affiliated College
+141 C-36080 IPS College of Technology & Management, Shivpuri Link Road, Near Bela Ki Bawadi Tiraha, Gwalior Affiliated College
+142 C-36224 Indira Gandhi Engineering  College, Bahera, Sagar Jabalpur Road, Sagar-470004 Affiliated College
+143 C-36075 Indore Institute of Science & Technology,  Village Dehri, Opp IIM, Pithampur Road, Indore  453 331 Affiliated College
+144 C-36100 Infinity Management & Engineering College, Village - Patharia Jat Deori Road, Sagar - 470228 Affiliated College
+145 C-36010 Institute of Engineering & Science, IPS Academy, Rajendra Nagar, A.B. Road, Sita Building, Indore 452003 Affiliated College
+146 C-36182 Institute of Professional Studies Colleges of Pharmacy, Shivpuri Link Road, Near Bela Ki Bawadi Tiraha, Gwalior-475330 Affiliated College
+147 C-36174 Institute of Professional and Technology Education, Gram Piproli, Dist. Gwalior Affiliated College
+148 C-36219 Institute of Technology and Management,  Opp Sitholi Railway Station NH 75, Jhansi Road, Gwalior 474001 Affiliated College
+149 C-70952 J S PHARMACY COLLEGE PRITHVIPUR Affiliated College
+150 C-64145 JAGADGURU DATTATRAY COLLEGE OF PHARMACY INDORE Affiliated College
+151 C-70609 JAI NARAIN COLLEGE OF PHARMACY Affiliated College
+152 C-73417 JAI NARSINGH COLLEGE    Affiliated College
+153 C-64142 JAI SHRI SHYAM COLLEGE Affiliated College
+154 C-73937 JAIN COLLEGE Affiliated College
+155 C-73147 JAIN COLLEGE OF PHARMACY    Affiliated College
+156 C-66402 JAWAHARLAL INSTITUTE OF TECHNOLOGY AND MANAGEMENT Affiliated College
+157 C-68122 JAWAHARLAL INSTITUTE OF TECHNOLOGY BORAWAN M C A Affiliated College
+158 C-74353 JSR COLLEGE OF PHARMACY BHOPAL Affiliated College
+159 C-63141 Jai Institute of Pharmaceutical Sciences and Research Affiliated College
+160 C-36236 Jawaharlal Institute of Technology, Vidhya Vihar, Borwan, Kasrwada, Khargone-45122 Affiliated College
+161 C-74285 KESHAV INSTITUTE OF PHARMACEUTICAL SCIENCE Affiliated College
+162 C-73873 KEWALSHREE INSTITUTE OF PHARMACY    Affiliated College
+163 C-61767 KHAJURAHO INSTITUTE OF PHARMACEUTICAL SCIENCES Affiliated College
+164 C-71720 KRISHNA INSTITUTE OF PHARMACEUTICAL SCIENCE AND RESEARCH BADARWAS DIST SHIVPURI Affiliated College
+165 C-35926 Kailash Narayan Patel College of Pharmacy, Misrod, Bhopal Affiliated College
+166 C-36191 Kailash Narayan Patidar College of Science & Technology, Misrod, Bhopal Affiliated College
+167 C-36017 Kopal Institute of Science & Technology, Gram Kalkheda, Tehsil Huzur, District Bhopal - 462003 Affiliated College
+168 C-71716 L N COLLEGE OF PHARMACEUTICAL STUDIES,INDORE Affiliated College
+169 C-61734 LAKSHMI NARAIN COLLEGE OF TECHNOLOGY AND SCIENCE GWALIOR Affiliated College
+170 C-36030 LAKSHMI NARAIN COLLEGE OF TECHNOLOGY EXCELLENCE, Khajuri Khurd, Raisen Road, Bhopal - 462021 Affiliated College
+171 C-66269 LAXMI BAI SAHUJI COLLEGE OF PHARMACY Affiliated College
+172 C-72051 LITTLE ANGEL INSTITUTE OF PROFESSIONAL STUDIES Affiliated College
+173 C-58048 Lakshmi Narain College of Pharmacy Affiliated College
+174 C-35999 Lakshmi Narain College of Technology, Gram Bhita, Bedaghat Road, Jabalpur Affiliated College
+175 C-63410 Lakshmi narain College of Pharmacy RCP Indore Affiliated College
+176 C-63708 Laxman Seth Pharmacy College Affiliated College
+177 C-36231 Laxmipati Institute of Science & Technology (List), Opp SOS, Village Ahjehara Road, Khajuri Kalan, Bhopal Affiliated College
+178 C-36066 Lord Krishna College of Technology, Bhesalay Rau,  Pithampur Road Near, IIM, Infront of Steel Tubes India, Indore Affiliated College
+179 C-74192 M P S COLLEGE GWALIOR Affiliated College
+180 C-71724 M S M SHRI RAM SITA SHIKSHA SEWA SANSTHAN Affiliated College
+181 C-74375 MAA GIRJA DEVI COLLEGE Affiliated College
+182 C-63149 MAA SHANTADEVI COLLEGE OF PHARMACY Affiliated College
+183 C-73635 MAA TRIPURA COLLEGE    Affiliated College
+184 C-73857 MADHYA BHARAT PHARMACY COLLEGE Affiliated College
+185 C-76259 MAHAKAL INSTITUTE OF  PHARMACEUTICAL SCIENCES UJJAIN Affiliated College
+186 C-71721 MAHATMA GANDHI COLLEGE OF PHARMACY Affiliated College
+187 C-71707 MAHAVEER PHARMACY COLLEGE Affiliated College
+188 C-36052 MALHOTRA  COLLEGE OF PHARMACY,Badwai Near Karond BHOPAL-462038 Affiliated College
+189 C-53305 MALHOTRA COLLEGE (PHARMACY) Affiliated College
+190 C-76295 MALWA INSTITUTE OF PHARMACEUTICAL SCIENCES Affiliated College
+191 C-60043 MALWA INSTITUTE OF PHARMACY Affiliated College
+192 C-52536 MANTHAN POLYTECHNIC COLLEGE Affiliated College
+193 C-69018 MEDHAVI INSTITUTE OF MANAGEMENT JABALPUR Affiliated College
+194 C-63148 MEERA DEVI PHARMACY COLLEGE Affiliated College
+195 C-76812 MILLENNIUM COLLEGE OF PHARMACEUTICAL SCIENCES Affiliated College
+196 C-76982 MILLENNIUM COLLEGE OF PHARMACY AND RESEARCH Affiliated College
+197 C-64682 MSME TECHNOLOGY CENTRE BHOPAL Affiliated College
+198 C-72771 MSPM COLLEGE OF PHARMACY    Affiliated College
+199 C-36064 Maharaja Ranjit Singh Group of Institutions Affiliated College
+200 C-36149 Malwa Institute of Science & Technology, Village Limbodagari Palia Post, Hathod Via, Indore, Indore - 453111 Affiliated College
+201 C-35983 Millennium College of Pharmacy and Science,  Village Foura, Near Neelbad Chouraha, Nathu BarKheda Road, Bhopal Affiliated College
+202 C-36299 Millennium Institute of Technology & Science, Village Goura, Near Neelbad Chouraha, Nathu Barkheda Road, Bhopal Affiliated College
+203 C-35969 Millennium Institute of Technology,  Nathu Barkheda Road, Neelbad Bhopal Affiliated College
+204 C-36243 Mittal Institute of Pharmacy, Opp. Bhopal Memorial Hospital, Navi Bagh, Bhopal Affiliated College
+205 C-36081 Mittal Institute of Technology, Ward No. 66, Opposite Bhopal Memorial Hospital, Navi Bagh, Bhopal - 462038 Affiliated College
+206 C-35982 Modern Institute of Pharmaceutical Sciences, Gram Alwasa, Sanwer Road, Indore Affiliated College
+207 C-66266 N S MEMORIAL COLLEGE OF PHARMACY BHANDER DISTT DATIA M P Affiliated College
+208 C-76251 NEOTECH INSTITUTE OF PHARMACY BHOPAL Affiliated College
+209 C-71711 NOVEL INSTITUTE OF PHARMACY BHOPAL Affiliated College
+210 C-55559 NRI INSTITUTE OF INFORMATION SCIENCE AND TECHNOLOGY BHOPAL Affiliated College
+211 C-36241 NRI Institute of Pharmaceutical Science, 3, Sajjan Singh Nagar, Opp. Patel Nagar, Raisen Road,             Bhopal- 462021 Affiliated College
+212 C-36005 NRI Institute of Research & Technology, Sajjan Singh Nagar, Raisen Road, Bhopal Affiliated College
+213 C-36199 Nagaji Institute of Pharmaceutical Science, Thakur Baba Campus, Jhansi Road, Sitholi, Gwalior-474001 Affiliated College
+214 C-35935 Nagaji Institute of Technology & Management, Thankur Baba Campus, Jhansi Road, Sitholi, Gwalior 474001 Affiliated College
+215 C-36268 Nutanben Mansukhbhai Turakhia Gujarati College of Pharmacy, Scheme No. 54, Near Bombey Hospital, A.B. Road, Indore Affiliated College
+216 C-71726 OJASWINI PHARMACY COLLEGE SAGAR Affiliated College
+217 C-65984 OM SAI NAATH COLLEGE OF PHARMACY Affiliated College
+218 C-75500 OMKAR COLLEGE OF PHARMACY Affiliated College
+219 C-70653 ORIENTAL COLLEGE OF PHARMACY Affiliated College
+220 C-59987 ORIENTAL COLLEGE OF PHARMACY Affiliated College
+221 C-59153 ORIENTAL ENGINEERING COLLEGE(POLYTECHNIC) Affiliated College
+222 C-69405 ORIENTAL INSTITUTE OF MANAGEMENT LALBURRA Affiliated College
+223 C-70386 ORIENTAL INSTITUTE OF PHARMACY AND RESEARCH Affiliated College
+224 C-64131 ORIENTAL INSTITUTE OF PHRAMACY LALBURRA Affiliated College
+225 C-76941 ORIENTAL INSTITUTE OF SCINECE AND TECHNOLOGY LALBURRA Affiliated College
+226 C-76386 ORIENTAL PHARMACY COLLEGE AMARWARA Affiliated College
+227 C-76658 OXFORD INTERNATIONAL COLLEGE OF PHARMACY Affiliated College
+228 C-36262 Oriental College of Technology,  Thakral Nagar, Raisen Road, Bhopal 462021 Affiliated College
+229 C-36117 Oriental Institute of Science & Technology, Thakral Nagar, Opp Patel Nagar, Raisen Road, Bhopal-462021 Affiliated College
+230 C-71709 PATEL COLLEGE OF PHARMACY INDORE Affiliated College
+231 C-72135 PENTIUM POINT COLLEGE OF MANAGEMENT Affiliated College
+232 C-72136 PENTIUM POINT COLLEGE OF PHARMACY Affiliated College
+233 C-63696 PRATHVI COLLEGE OF PHARMACY Affiliated College
+234 C-73205 PRESTIGE COLLEGE OF PHARMACY    Affiliated College
+235 C-36185 PRESTIGE INSTITUTE OF MANAGEMENT & RESEARCH, BHOPAL Affiliated College
+236 C-74623 PT DEVPRABHAKAR SHASTRI COLLEGE OF PHARMACY Affiliated College
+237 C-63635 Parijat College of Pharmacy Affiliated College
+238 C-36170 Patel College of Science & Technology, Near Navodaya Vidyalaya Samazgarh, Jain Mandir Road, Ratibad, Bhopal Affiliated College
+239 C-36078 Patel College of Science & Technology, Sheri Gram Ralamandal, Indore Affiliated College
+240 C-35950 Prashanti Institute of Technology & Science,  Gram Gangedi, Near Mahveer Tapobhumi Jain Mandir, Indore Road, Ujjain Affiliated College
+241 C-36003 Prestige Institute of Engineering Management & Research, Scheme No 74-C. Sector D, Indore - 452010 Affiliated College
+242 C-36125 Pt. Devprabhakar Shastri College of Technology, Gatheora, Chhatarpur Affiliated College
+243 C-62223 R D Memorial College Of Pharmacy and Research Affiliated College
+244 C-74082 R K COLLEGE Affiliated College
+245 C-69653 RADHA KRISHAN COLLEGE OF PHARMACY Affiliated College
+246 C-71207 RADHA KRISHNA PHARMACY COLLEGE SATNA Affiliated College
+247 C-66383 RADIANT INSTITUTE OF ENGINEERING AND MANAGEMENT Affiliated College
+248 C-60190 RAGHUKUL COLLEGE OF PHARMACY BHOPAL Affiliated College
+249 C-77057 RAMJI COLLEGE OF PHARMACY Affiliated College
+250 C-36290 Radharaman Engineering College, Fatehpur Dobera Ratibad Bhopal 462002 Affiliated College
+251 C-35976 Radharaman Institute of Pharmaceutical Sciences, Fatehpur Dobra, Ratibad, Bhopal Affiliated College
+252 C-35920 Radharaman Institute of Technology & Science, Bhadbhada Road, Ratibad, Bhopal-462002 Affiliated College
+253 C-36311 Ravi Shankar College Of Pharmacy,  Bhanpur Bypass Road, Near Peoples Dental College, Bhopal -462010 Affiliated College
+254 C-36223 Rewa Engineering College,  University Road, Rewa  - 486001 Affiliated College
+255 C-36002 Royal Institute of Management and Advanced Studies, Behind Land Mark Motors, Gram Salakhedi & Kharakhedi, Ratlam - 457001 Affiliated College
+256 C-36102 S.G.B.M. Institute of Technology & Science, Village Bineki, Tahsil Patan Dist. Jabalpur Affiliated College
+257 C-73858 SAGAR INSTITUTE OF PHARMACEUTICAL TECHNOLOGY AND RESEARCH Affiliated College
+258 C-71554 SAI INSTITUTE OF MANAGEMENT Affiliated College
+259 C-50451 SAKSHI INSTITUTE OF TECHNOLOGY AND MANAGEMENT, MYANA Affiliated College
+260 C-75826 SANT SINGAJI ENGINEERING COLLEGE,SANDALPUR Affiliated College
+261 C-74696 SARDAR PATEL COLLEGE OF PHARMACY KHAIRI, MANDLA Affiliated College
+262 C-77180 SARWA DHARMA INSTITUTE OF PHARMACEUTICAL SCIENCE GWALIOR Affiliated College
+263 C-69207 SATPUDA COLLEGE OF ENGINEERING AND POLYTECHNIC Affiliated College
+264 C-76940 SAUDAMINI PHARMACY COLLEGE REWA MP Affiliated College
+265 C-64668 SD COLLEGE OF PHARMACY Affiliated College
+266 C-59997 SHANTI COLLEGE OF PHARMACY Affiliated College
+267 C-70603 SHANTI INSTITUTE OF PHARMACEUTICAL SCIENCES NOWGONG Affiliated College
+268 C-36012 SHIVAJIRAO KADAM INSTITUTE OF TECHNOLOGY AND MANAGEMENT-TECHNICAL CAMPUS, INDORE Affiliated College
+269 C-71712 SHIVAM COLLEGE OF PHARMACY Affiliated College
+270 C-73908 SHIVAM COLLEGE OF PHARMACY SEONI Affiliated College
+271 C-62629 SHIVNATH SINGH COLLEGE Affiliated College
+272 C-66227 SHREE OM COLLEGE OF PHARMACY AND RESEARCH Affiliated College
+273 C-60044 SHRI BALAJI COLLEGE OF PHARMACY, AMLA Affiliated College
+274 C-76826 SHRI JANKI RAMAN PHARMACY COLLEGE Affiliated College
+275 C-76445 SHRI KRISHNA COLLEGE OF PHARMACY MUNGAOLI DISTT ASHOKNAGAR Affiliated College
+276 C-74522 SHRI NITYANAND COLLEGE OF PHARMACY Affiliated College
+277 C-66628 SHRI RADHAKRISHAN COLLEGE Affiliated College
+278 C-76871 SHRI RADHARAMAN INSTITUTE OF PHARMACY SCIENCE DINDORI Affiliated College
+279 C-71713 SHRI RAM COLLEGE OF PHARMACY Affiliated College
+280 C-74110 SHRI RAMA KRISHNA COLLEGE OF ENGINEERING SCIENCE AND MANAGEMENT (SRKCESM) Affiliated College
+281 C-62224 SHRI RAMA KRISHNA COLLEGE OF PHARMACY Affiliated College
+282 C-73313 SHRI RAMKRISHNA COLLEGE OF PHARMACY     Affiliated College
+283 C-72153 SHRI RAVINDRANATH TAGORE INSTITUTE OF PROFESSIONAL STUDIES MORGHADI SANAWAD Affiliated College
+284 C-58177 SHRI RAWATPURA SARKAR INSTITUTE OF PHARMACY JABALPUR Affiliated College
+285 C-36238 SHRI RGP GUJARATI PROFESSIONAL INSTITUTE, Scheme No. 54, Near Bombey Hospital , Ab.B. Road, Indore - 452010 Affiliated College
+286 C-64153 SHRI SAHAJ INSTITUTE OF PHARMACY Affiliated College
+287 C-74132 SHRI SR COLLEGE OF PHARMACY Affiliated College
+288 C-73465 SHRI SWAMI SAMARTH COLLEGE OF PHARMACY, HARDA    Affiliated College
+289 C-71689 SHRI SWAMIJI MAHARAJ COLLEGE OF PHARMACY DATIA Affiliated College
+290 C-50979 SHRI VAISHNAV POLYTECHNIC COLLEGE INDORE Affiliated College
+291 C-71699 SHRI VAISHNAVI INSTITUTE OF PHARMACY Affiliated College
+292 C-66734 SHRIKRISHNA PHARMACY COLLEGE, REWA Affiliated College
+293 C-75536 SHRIRAM COLLEGE OF PHARMACEUTICAL SCIENCES Affiliated College
+294 C-73814 SHRIRAM SCHOOL OF PHARMACY    Affiliated College
+295 C-73150 SIR ATMA RAM INSTITUTE OF PHARMACY AND TECHNOLOGY, MANEGAON    Affiliated College
+296 C-70898 SLS COLLEGE OF PHARMACY Affiliated College
+297 C-76250 SOHAGI COLLEGE OF PHARMACY Affiliated College
+298 C-52089 SRI AUROBINDO INSTITUTE OF PHARMACY Affiliated College
+299 C-71710 ST GEORGE INSTITUTE OF PHARMACY, DEEWANGANJ Affiliated College
+300 C-76809 SUDHA COLLEGE OF PHARMACY Affiliated College
+301 C-61700 SURABHI COLLEGE OF ENNGINEERING AND TECHNOLOGY, BHOPAL Affiliated College
+302 C-61701 SURABHI COLLEGE OF PHARMACY Affiliated College
+303 C-66226 SVI COLLEGE OF PHARMACY AND RESEARCH Affiliated College
+304 C-73613 SWAMI VIVEKANAND COLLEGE OF PHARMACY PANNA    Affiliated College
+305 C-71695 SYNA INTERNATIONAL COLLEGE OF MANAGEMENT STUDIES Affiliated College
+306 C-36130 Sagar Institute of Pharmaceutical Sciences, Sironja, Infront of Jubilee Petrol Pump, NH-26, Narsinghpur Road, Sagar-470004 Affiliated College
+307 C-36090 Sagar Institute of Pharmacy and Technology, Near Airport, Raipur Road, Gandhi Nagar, Bhopal 462036 Affiliated College
+308 C-36204 Sagar Institute of Research & Technology Pharmacy, Ayodhya By Pass Road, Near Sagar Estate, Bhopal-462041 Affiliated College
+309 C-36202 Sagar Institute of Research & Technology, Bhopal Affiliated College
+310 C-35957 Sagar Institute of Research & Technology-Excellence Affiliated College
+311 C-36252 Sagar Institute of Research, Technology & Science-Pharmacy, Near ISRO, Ayodhya Nagar, By Pass Road, Bhopal - 462041 Affiliated College
+312 C-36296 Sagar Institute of Science  & Technology, Gandhi Nagar, Pipalner Near Airport, Jaipur Road, NH 12, Bhopal - 462036 Affiliated College
+313 C-35967 Sagar Institute of Science Technology & Research (SISTec-R), Sikandrabad, Near Ratibad, Bhadbhada Road, Bhopal Affiliated College
+314 C-35929 Sagar Institute of Science Technology and Engineering (SISTec-E), Sikandrabad, Near Ratibad, Bhadbhada Road, Bhopal Affiliated College
+315 C-36150 Saraswati Institute of Engineering & Technology, Tripuri Ward, Sagda, Jabalpur - 482003 Affiliated College
+316 C-36309 Sha-Shib College of Technology, Parvalia, Bhopal - 462030 Affiliated College
+317 C-63707 Shanti College of Pharmacy Datia Madhya Pradesh Affiliated College
+318 C-36018 Shiv Kumar Singh Institute of Technology and Science, Gram Dehri (Bangwasa) Infront of IIM, Pithampur Road, Indore Affiliated College
+319 C-62226 Shivajirao Kadam Institute of Pharmaceutical Education and Research Indore Affiliated College
+320 C-35984 Shree Sai Institute of Technology,  Jaora Road, Ratlam 45700 Affiliated College
+321 C-36197 Shreejee Institute of Technology and Management , Khandwa  Road, , Khargone Affiliated College
+322 C-36246 Shri Balaji Institute of Technology & Management, Khasra No. 238, Village Gohchi, Tah. & Dist. Betul - 460005 Affiliated College
+323 C-36029 Shri Bherulal Pharmacy Institute, Village: Gokanya, PO kasturbagram Indore - Khandwa Road, Indore - 452020 Affiliated College
+324 C-36143 Shri G. S. Institute of Technology & Science, 23,Park Road, Indore - 452003 Affiliated College
+325 C-36195 Shri Guru Sandipani Institute of Technology & Science, Opposite R D Gardi Medical College, Village-Surasa, Agar Road, Ujjain Affiliated College
+326 C-59572 Shri Ram College Of Technology Bhopal Affiliated College
+327 C-36181 Shri Ram College of Engineering & Management, Infrant of Railway Station,  A.B. Road, Banmore, Morena- 476444 Affiliated College
+328 C-36058 Shri Ram Group of Institutions, Near ITI, Madhotal, Jabalpur-482002 Affiliated College
+329 C-35928 Shri Ram Institute of Information Technology, A.B. Road, NH 3 Banmore, Gwalior Affiliated College
+330 C-35958 Shri Ram Institute of Science & Technology,  ITI Madhotal , Jabalpur Affiliated College
+331 C-36159 Shri Ram Institute of Technology Pharmacy, In front of ITI, Madhotal, Jabalpur-482002 Affiliated College
+332 C-35992 Shri Ram Institute of Technology,  ITI, Madhotal, Jabalpur-482002 Affiliated College
+333 C-36077 Shri Ram Pharmacy College, Jamthi, Betul Affiliated College
+334 C-36056 Shri Rawatpura Sarkar Institute of Pharmacy, 3 Km Stone, Dagzai NH-75, Jhansi Road, Datia-475661 Affiliated College
+335 C-50830 Shri Rawatpura Sarkar Institute of Technology and Science Affiliated College
+336 C-36200 Shri Yogindra Sagar Institute of Technology & Science, Dharad Gram, Mhow Neemach Road, Ratlam Affiliated College
+337 C-61068 Silicobyte Katni Degree College Gyanteerth Affiliated College
+338 C-36279 Smriti College of Pharmaceutical Education, 4/1, Pipliya Kumar Kakkad, Mayakhedi Road, Indore-452010 Affiliated College
+339 C-35942 Sri Aurobindo Institute of Technology, Indore - Ujjain, Highway, Near MR-10, Gram Bhavarasla, Indore-453111 Affiliated College
+340 C-36266 Sri Dadaji Institute of Technology & Science, Rehmapur, Khandwa Dist. East Nimar-450001 Affiliated College
+341 C-36084 St. Aloysius Institute of Technology,  Mandla Road, Jabalpur - 482001 Affiliated College
+342 C-36301 Sun Institute of Pharmaceutical Education & Research (SIPER), Lahar Affiliated College
+343 C-36062 Swami Vivekanand College Of Pharmacy Barkhedi Kala Neelbad Road,P.O.Suraj Nagar Bhopal-462044 Affiliated College
+344 C-36244 Swami Vivekanand College of Engineering, Khandwa Road, Near Tool Naka,  Indore-452020 Affiliated College
+345 C-35959 Swami Vivekanand College of Pharmacy, Khandwa Road, Tool Naka, Indore-452020 Affiliated College
+346 C-36160 Synergy Institute of Technology,  Village Rajapura, Maxi Road, A.B. Road, Dewas Affiliated College
+347 C-74478 T D COLLEGE OF PHARMACY Affiliated College
+348 C-69880 TECHNOCRATS INSTITUTE OF TECHNOLOGY AND SCIENCE PHARMACY Affiliated College
+349 C-35947 TECHNOCRATS INSTITUTE OF TECHNOLOGY-COMPUTER SCIENCE AND ENGINEERING Affiliated College
+350 C-53504 THAKUR SHIVKUMARSINGH MEMORIAL POLYTECHNIC COLLEGE BURHANPUR Affiliated College
+351 C-59152 THE VITS POLYTECHNIC, SATNA Affiliated College
+352 C-70124 TIMES COLLEGE OF PHARMACY Affiliated College
+353 C-36310 Technocrats Institute of Technology & Science, Anand Nagar, PB No. 24, Post Piplani, BHEL, Bhopal - 462021 Affiliated College
+354 C-36035 Technocrats Institute of Technology (Excellence), Anand Nagar, PB No. 24, Post Piplani, BHEL, Bhopal - 462021 Affiliated College
+355 C-36074 Technocrats Institute of Technology (Pharmacy), Anand Nagar, Infront of Hathaikheda Dam, B.H.E.L., Bhopal Affiliated College
+356 C-36306 Technocrats Institute of Technology,  Anand Nagar Near Hathaikheda Dam,  P.B. No. 24, Post Piplani,  B.H.E.L,  Bhopal -462021 Affiliated College
+357 C-36278 Thakur Shivkumar Singh Memorial Engineering College, Navall Nagar (Ziri), Tehsil & District Burhanpur- 450223 Affiliated College
+358 C-58175 Thakur Shivkumarsingh Memorial Pharmacy College Affiliated College
+359 C-35989 Truba College of Science & Technology, Karond - Gandhi Nagar, Bypass Road, Bhopal Affiliated College
+360 C-36092 Truba Institute of Engineering & Information Technology, Karod-Gandhi Nagar By-Pass Road, Bhopal-462036 Affiliated College
+361 C-36177 Ujjain Institute of Pharmaceutical Sciences, Chandesara Village, Dewas Road, Ujjain Affiliated College
+362 C-65496 V.M. GOVERNMENT POLYTECHNIC COLLEGE NARSINGHPUR Affiliated College
+363 C-73654 VAISHNAV MATA COLLEGE OF PHARMACY PANNA     Affiliated College
+364 C-74314 VANASTHALI COLLEGE OF PHARMACY REWA MP Affiliated College
+365 C-70705 VEDIC PHARMACY COLLEGE Affiliated College
+366 C-60050 VEE ACADEMY Affiliated College
+367 C-71105 VIDHIK INSTITUTE PHARMACY Affiliated College
+368 C-71697 VIDHYAPEETH INSTITUTE OF PHARMACY Affiliated College
+369 C-63409 VIDYASAGAR COLLEGE OF PHARMACY Affiliated College
+370 C-70058 VIKRAMADITYA INSTITUTE OF PHARMACEAUTICAL SCIENCE Affiliated College
+371 C-71698 VIKRANT INSTITUTE OF PHARMACY AND SCIENCE INDORE Affiliated College
+372 C-77062 VINDHYACHAL INSTITUTE OF PHARMACY, REWA Affiliated College
+373 C-74135 VISION COLLEGE OF PHARMACY KEOLARI SEONI Affiliated College
+374 C-73845 VITS COLLEGE OF PHARMACY, SATNA Affiliated College
+375 C-72447 VNS GROUP OF INSTITUTIONS FACULTY OF PHARMACY Affiliated College
+376 C-63383 Vaishnavi Institute of Pharmacy Affiliated College
+377 C-36089 Vaishnavi Institute of Technology and Science, Village-Deepadi,P.O. Misrod,Bhopal Affiliated College
+378 C-36128 Vedic Institute of Pharmaceutical Education and Research, University Bamhori, Tigadda, Link Road, Bahupura,                       Sagar - 470003 Affiliated College
+379 C-36258 Vidhyapeeth Institute of Science & Technology, Village Kala, Patwari Halka No. 19, Vikash Khand, Funda, Tehsil Huzur, Bhopal - 462021 Affiliated College
+380 C-36315 Vikrant Institute of Technology and Management, Borkhedi, Behind Veterinary College, AB Road, Indore- 453446 Affiliated College
+381 C-63130 Vinayaka College of Pharmacy Affiliated College
+382 C-36093 Vindhya Institute of Technology & Science, Karhi Road, Amoudha, Satna-485441 Affiliated College
+383 C-58316 Vivekanand College of Pharamcy, Ratibad Affiliated College
+384 C-71717 YOGESHWAR COLLEGE OF PHARMACY Affiliated College
+385 C-65833 YUVA INSTITUTE OF PHARMACY Affiliated College
+386 C-63741 shri rawatpura Sarkar Institute of Pharmacy Affiliated College
+S.No. AISHE Code Institute Name Type
+1 C-56187 Dr APJ Abdul Kalam UIT Jhabua Constituent / University College
+2 C-64055 SCHOOL OF ARCHITECTURE RAJIV GANDHI PROUDYOGIKI VISHWAVIDYALAYA A STATE TECHNOLOGICAL UNIVERSITY OF MADHYA PRADESH INDIA Constituent / University College
+3 C-64132 SCHOOL OF INFORMATION TECHNOLOGY Constituent / University College
+4 C-63926 SHIVPURI INSTITUTE OF TECHNOLOGY Constituent / University College
+5 C-58039 UNIVERSITY INSTITUTE OF TECHNOLOGY, RGPV, SHAHDOL Constituent / University College
+6 C-35953 University Institute of Technology, RGPV Constituent / University College
+7 C-36082 University Polytechnic, RGPV Constituent / University College
+S.No. AISHE Code Institute Name Type
+1 C-73878 IPS ACADEMY INSTITUTE OF ENGINEERING AND SCIENCE INDORE OFF CAMPUS I PG Center / Off-Campus Center
+S.No. AISHE Code Institute Name Type
+1 C-71725 AMBIKA INSTITUTE OF PHARMACY Recognized Center
+2 C-64662 HQ ONE SIGNAL TRAINING CENTRE Recognized Center
+3 C-36284 Hitkarini College of Architecture & Town Pilanning, Hitkarini Hills, Dumna Road, Jabalpur-482005 Recognized Center
+4 C-36303 Hitkarini College of Engineering and Technology, Hitkarini Hills Dumna Road, Rembhar P.O. Khamaria, Jabalpur-482005 Recognized Center
+5 C-52499 ORIENTAL INSTITUTE OF SCIENCE AND TECHNOLOGY JABALPUR Recognized Center
+Recognized Center (9)
+PG Center / Off-Campus Center (1)
+Constituent / University College (7)
+6 C-36166 Shri Ram Institute of Pharmacy, Near I.T.I, Madhotal, Jabalpur Recognized Center
+7 C-36183 Shri Ram Institute of Tech., Diploma Pharmacy, Near I.T.I., Madatal, Jabalpur-482002 Recognized Center
+8 C-36307 Shri Ram Institute of Technology (MCA), Near ITI, Madhotal, Jabalpur-482002 Recognized Center
+9 C-35945 Takshila Institute of Engineering & Technology, NH7 Road, Madan Mahal, Jabalpur-482002 Recognized Center

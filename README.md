@@ -25,7 +25,14 @@ To add a program, edit the lists at the bottom of `sources.py`.
 
 **Safety limits:** if more than 25 new items appear in one source at once, that's probably RGPV reorganising a page, so they're saved without alerts and you get one warning message instead. At most 15 alerts are sent per run; the rest come as one summary.
 
-It runs free on GitHub Actions. It uses only Python's standard library, so there's nothing to install.
+It runs free on GitHub Actions. It needs two libraries (`pip install -r requirements.txt`): `pypdf` to read PDF text and `anthropic` for the notes.
+
+## What happens to a new item
+1. **Saved:** the file goes to `docs/files/`, and its text (when the PDF has a text layer) to `docs/kb/<id>.txt`.
+2. **Claude note:** Claude reads the PDF (scanned ones too) and writes a short Hinglish note, an English summary, the key dates, who it affects, and whether it's worth a reel. This needs the `ANTHROPIC_API_KEY` secret; without it, posts use a plain template.
+3. **Telegram post:** the file plus the note go to `TELEGRAM_CHAT_ID`.
+4. **Archive:** the file is also sent to a private channel (`TELEGRAM_ARCHIVE_CHAT_ID`). Its Telegram `file_id` and message number are saved, so a bot can re-send it instantly. Files that were already saved go there too, 20 per run.
+5. **Queues for the laptop:** `"whatsapp": "pending"` for the WhatsApp one-tap queue, and `"video": {"status": "pending"}` when Claude thinks it's reel-worthy.
 
 ## Using the data elsewhere
 After setup, these addresses work from anywhere (website, app, n8n, Telegram agent, video agent):
@@ -36,6 +43,8 @@ After setup, these addresses work from anywhere (website, app, n8n, Telegram age
 | JSON API | `https://<github-user>.github.io/<repo>/notices.json` |
 | RSS | `https://<github-user>.github.io/<repo>/feed.xml` |
 | A saved file | `https://<github-user>.github.io/<repo>/files/<id>.pdf` |
+| Knowledge base (for bots) | `https://<github-user>.github.io/<repo>/knowledge.json` |
+| A file's text | `https://<github-user>.github.io/<repo>/kb/<id>.txt` |
 
 Each notice in `notices.json` looks like this:
 ```json
@@ -50,7 +59,7 @@ Each notice in `notices.json` looks like this:
    The chat id is `@yourchannelname` for a public channel. For a private chat, message the bot once, then open `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `chat.id`.
 2. **GitHub repo.** Create a new **public** repo (public repos get unlimited Actions minutes) and push this folder to it.
 3. **Secrets.** In the repo, go to Settings → Secrets and variables → Actions:
-   - Secrets: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
+   - Secrets: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_ARCHIVE_CHAT_ID` (a private channel with the bot as admin; its id looks like `-100…`), `ANTHROPIC_API_KEY` (from https://platform.claude.com, billed per use)
    - Variables: `PAGES_BASE_URL` = `https://<github-user>.github.io/<repo>`
 4. **Pages.** Settings → Pages → Deploy from a branch → `main`, folder `/docs`.
 5. **First run.** Actions → "Watch RGPV notices" → Run workflow. From then on it runs every 30 minutes by itself.
@@ -63,6 +72,8 @@ python watcher.py --dry-run          # finds and downloads, sends nothing
 python watcher.py --all --dry-run    # every source now, ignoring schedules
 python watcher.py --only timetable   # one source
 python watcher.py                    # sends alerts if TELEGRAM_* are set
+python watcher.py --test-note <id>   # write the Claude note for a saved item and print it
+python watcher.py --test-post <id>   # ...and post it to the channel
 ```
 
 ## Things to know

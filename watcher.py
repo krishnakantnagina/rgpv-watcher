@@ -20,7 +20,13 @@ Usage:
     python watcher.py --all           # every source, ignore schedules
     python watcher.py --only timetable,syllabus
 
-Standard library only. Python 3.9+.
+    python watcher.py --test-post ID  # write the note for a saved item and post it (checks Telegram + Claude)
+    python watcher.py --test-note ID  # same, but only print it
+
+Needs: pypdf and anthropic (pip install -r requirements.txt). Python 3.9+.
+
+Env (GitHub secrets): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (public channel),
+TELEGRAM_ARCHIVE_CHAT_ID (private channel that keeps every file), ANTHROPIC_API_KEY.
 """
 from __future__ import annotations
 
@@ -42,6 +48,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
 
+import enrich
 import sources as S
 
 UA = "Mozilla/5.0 (compatible; PaperwalaNoticeWatcher/1.0)"
@@ -49,12 +56,14 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 FILES = DOCS / "files"
 STATE = DOCS / "notices.json"
+KB = DOCS / "kb"
 IST = timezone(timedelta(hours=5, minutes=30))
 DELAY = 3                          # seconds between requests: RGPV rate-limits fast clients
 MAX_FILE = 40 * 1024 * 1024        # don't keep files bigger than this in the repo
 MAX_TG_FILE = 49 * 1024 * 1024     # Telegram bot upload limit is 50 MB
 MAX_NEW_PER_SOURCE = 25            # more than this at once = probably a site change, not news
 MAX_ALERTS = 15                    # per run; the rest go in one summary message
+MAX_ARCHIVE = 20                   # files copied to the archive channel per run (old ones catch up slowly)
 SEED_DOWNLOAD = {"home", "calendar", "diploma", "forms", "fees", "admission", "welfare"}
 
 CATEGORIES = [  # for titles of notices; first match wins
@@ -168,6 +177,7 @@ def fetch_file(client, n, found):
 
 # ---------------------------------------------------------------- telegram
 def tg_call(method, fields, file_path=None):
+    """Calls the Bot API. Returns the 'result' object (dict/True), or None on failure."""
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     url = f"https://api.telegram.org/bot{token}/{method}"
     if file_path:
@@ -184,41 +194,151 @@ def tg_call(method, fields, file_path=None):
         data, headers = urllib.parse.urlencode(fields).encode(), {}
     try:
         with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers), timeout=120) as r:
-            return json.load(r).get("ok", False)
+            body = json.load(r)
+            return body.get("result", True) if body.get("ok") else None
     except urllib.error.HTTPError as e:
         log(f"  telegram {method} failed: {e.code} {e.read()[:200]!r}")
-        return False
+        return None
     except Exception as e:
         log(f"  telegram {method} failed: {e}")
-        return False
+        return None
 
 
 def telegram_ready():
     return bool(os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"))
 
 
-def send_text(text):
-    return tg_call("sendMessage", {"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": text,
+def send_text(text, chat=None):
+    return tg_call("sendMessage", {"chat_id": chat or os.environ["TELEGRAM_CHAT_ID"], "text": text,
                                    "parse_mode": "HTML", "disable_web_page_preview": "true"})
 
 
-def alert(n):
-    pages = os.environ.get("PAGES_BASE_URL", "").rstrip("/")
-    lines = [f"{EMOJI.get(n['category'], '📢')} <b>RGPV: new {html.escape(n['label'].lower())}</b>", "",
-             html.escape(n["title"]), ""]
-    if n.get("official_url"):
-        lines.append(f'<a href="{html.escape(n["official_url"])}">Official link</a>')
-    elif n.get("link"):
-        lines.append(f'<a href="{html.escape(n["link"])}">Open the page</a>')
-    if pages and n.get("file"):
-        lines.append(f'<a href="{pages}/{n["file"]}">Saved copy</a>')
-    text = "\n".join(lines)
+def sent_ref(chat, result):
+    """What we keep about a sent Telegram message, so a bot can re-send it later."""
+    if not isinstance(result, dict):
+        return None
+    ref = {"chat": chat, "message_id": result.get("message_id")}
+    doc = result.get("document")
+    if doc:
+        ref["file_id"] = doc.get("file_id")
+    return ref
+
+
+def file_path(n):
     fp = DOCS / n["file"] if n.get("file") else None
-    if fp and fp.exists() and fp.stat().st_size < MAX_TG_FILE:
-        if tg_call("sendDocument", {"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": text[:1024],
-                                    "parse_mode": "HTML"}, fp):
-            return True
-    return send_text(text)
+    return fp if fp and fp.exists() and fp.stat().st_size < MAX_TG_FILE else None
+
+
+def send_doc(chat, n, caption):
+    """Sends the item's file (re-using an earlier upload if we have one) or, failing that, text."""
+    known = (n.get("tg_archive") or n.get("tg_post") or {}).get("file_id")
+    fields = {"chat_id": chat, "caption": caption[:1024], "parse_mode": "HTML"}
+    if known:
+        r = tg_call("sendDocument", {**fields, "document": known})
+        if r:
+            return r
+    fp = file_path(n)
+    if fp:
+        r = tg_call("sendDocument", fields, fp)
+        if r:
+            return r
+    return send_text(caption, chat)
+
+
+def links_line(n):
+    pages = os.environ.get("PAGES_BASE_URL", "").rstrip("/")
+    links = []
+    if n.get("official_url"):
+        links.append(f'<a href="{html.escape(n["official_url"])}">Official link</a>')
+    elif n.get("link"):
+        links.append(f'<a href="{html.escape(n["link"])}">Open the page</a>')
+    if pages and n.get("file"):
+        links.append(f'<a href="{pages}/{n["file"]}">Saved copy</a>')
+    return " · ".join(links)
+
+
+def post_caption(n):
+    head = f"{EMOJI.get(n['category'], '📢')} <b>RGPV: {html.escape(n['title'][:250])}</b>"
+    tail = [links_line(n), f"#RGPV #{n['category']}"]
+    note = (n.get("ai") or {}).get("note", "").strip()
+    if not note:
+        note = f"New {n['label'].lower()} on the RGPV website."
+    room = 1000 - len(head) - sum(len(t) for t in tail) - 8
+    if len(note) > room:
+        note = note[:max(room - 1, 0)].rstrip() + "…"
+    return "\n\n".join([head, html.escape(note)] + [t for t in tail if t])
+
+
+def alert(n):
+    chat = os.environ["TELEGRAM_CHAT_ID"]
+    ref = sent_ref(chat, send_doc(chat, n, post_caption(n)))
+    if ref:
+        n["tg_post"] = ref
+    return bool(ref)
+
+
+def archive_ready():
+    return bool(os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_ARCHIVE_CHAT_ID"))
+
+
+def archive(n):
+    """Keeps the file in the private archive channel; the caption carries the item id for lookups."""
+    chat = os.environ["TELEGRAM_ARCHIVE_CHAT_ID"]
+    cap = (f"<b>{html.escape(n['title'][:300])}</b>\n{html.escape(n['label'])} · {n['category']} · "
+           f"{n['first_seen'][:10]}\n{links_line(n)}\n#id_{n['id']} #{n['source']}")
+    ref = sent_ref(chat, send_doc(chat, n, cap))
+    if ref:
+        n["tg_archive"] = ref
+    return bool(ref)
+
+
+# ---------------------------------------------------------------- knowledge
+def extract_text(n):
+    """Saves the file's text to docs/kb/<id>.txt once. Free; scanned PDFs give nothing."""
+    if n.get("text_checked") or not n.get("file") or not n["file"].endswith(".pdf"):
+        return
+    fp = DOCS / n["file"]
+    if not fp.exists():
+        return
+    text = enrich.pdf_text(fp)
+    n["text_checked"] = True
+    if len(text) >= 40:
+        KB.mkdir(exist_ok=True)
+        (KB / f"{n['id']}.txt").write_text(text, encoding="utf-8")
+        n["text_file"] = f"kb/{n['id']}.txt"
+
+
+def enrich_item(n):
+    """Claude note + summary + dates for a new item (costs one API call)."""
+    if n.get("ai") or not enrich.ready():
+        return
+    fp = DOCS / n["file"] if n.get("file") else None
+    text = (DOCS / n["text_file"]).read_text(encoding="utf-8") if n.get("text_file") else ""
+    data = enrich.analyse(n, fp if fp and fp.exists() else None, text, log)
+    if data:
+        n["ai"] = data
+        if data.get("video_worthy"):
+            n["video"] = {"status": "pending", "angle": data.get("video_angle", "")}
+
+
+def write_knowledge(items):
+    """docs/knowledge.json: one compact record per item, for the support bot and other apps."""
+    pages = os.environ.get("PAGES_BASE_URL", "").rstrip("/")
+    out = []
+    for n in items:
+        ai = n.get("ai") or {}
+        out.append({k: v for k, v in {
+            "id": n["id"], "title": n["title"], "source": n["source"], "category": n["category"],
+            "first_seen": n["first_seen"], "old": bool(n.get("backlog")),
+            "summary": ai.get("summary"), "key_dates": ai.get("key_dates"),
+            "audience": ai.get("audience"), "tags": ai.get("tags"),
+            "official_url": n.get("official_url"), "page": n.get("link"),
+            "file_url": f"{pages}/{n['file']}" if pages and n.get("file") else n.get("file"),
+            "text_url": f"{pages}/{n['text_file']}" if pages and n.get("text_file") else n.get("text_file"),
+            "telegram": n.get("tg_archive") or n.get("tg_post"),
+        }.items() if v not in (None, [], "")})
+    (DOCS / "knowledge.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n",
+                                         encoding="utf-8")
 
 
 # ---------------------------------------------------------------- outputs
@@ -249,6 +369,7 @@ def save_state(state):
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # The feed only lists real news, not the first-check backlog.
     write_feed([n for n in state["notices"] if not n.get("backlog")])
+    write_knowledge(state["notices"])
 
 
 # ---------------------------------------------------------------- schedule
@@ -268,6 +389,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="send no Telegram messages")
     ap.add_argument("--all", action="store_true", help="check every source now")
     ap.add_argument("--only", help="comma-separated source names")
+    ap.add_argument("--test-note", metavar="ID", help="write the note for a saved item and print it")
+    ap.add_argument("--test-post", metavar="ID", help="write the note for a saved item and post it")
     args = ap.parse_args()
 
     DOCS.mkdir(exist_ok=True)
@@ -276,6 +399,9 @@ def main():
     for n in state["notices"]:  # upgrade items from the first version
         n.setdefault("source", "home")
         n.setdefault("label", "Notice")
+    test_id = args.test_note or args.test_post
+    if test_id:
+        return test_item(state, test_id, post=bool(args.test_post))
     seeded = set(state.setdefault("sources_seeded", sorted({n["source"] for n in state["notices"]})))
     known = {n["id"] for n in state["notices"]}
 
@@ -329,6 +455,16 @@ def main():
         state["sources_seeded"] = sorted(seeded)
         save_state(state)  # after each source, so a crash loses nothing
 
+    for n in state["notices"]:  # free, local: pull text out of every saved PDF once
+        extract_text(n)
+    save_state(state)
+    if not args.dry_run:
+        for n in to_alert[:MAX_ALERTS]:
+            enrich_item(n)
+            if n.get("ai"):
+                n["whatsapp"] = "pending"   # picked up by the Social Hub on the laptop
+        save_state(state)
+
     if to_alert and telegram_ready() and not args.dry_run:
         for n in to_alert[:MAX_ALERTS]:
             n["alerted"] = alert(n)
@@ -342,6 +478,26 @@ def main():
     elif to_alert:
         log(f"{len(to_alert)} new items; Telegram {'skipped (dry run)' if args.dry_run else 'not set up'}")
 
+    if archive_ready() and not args.dry_run:
+        # new items first, then the older saved files, a few per run
+        fresh = {n["id"] for n in to_alert}
+        waiting = [n for n in to_alert if n.get("file")] + \
+                  [n for n in state["notices"] if n.get("file") and n["id"] not in fresh]
+        done = 0
+        for n in waiting:
+            if done >= MAX_ARCHIVE:
+                break
+            if n.get("tg_archive") or not file_path(n):
+                continue
+            ok = archive(n)
+            done += 1
+            if not ok:
+                log(f"  archive: NOT sent - {n['title'][:60]}")
+            time.sleep(3)  # Telegram allows ~20 messages a minute in one channel
+        left = sum(1 for n in state["notices"] if n.get("file") and not n.get("tg_archive") and file_path(n))
+        log(f"archive: {done} files sent, {left} still to send")
+        save_state(state)
+
     log(f"done: {client.count} requests to RGPV, {len(to_alert)} new, failed: {failures or 'none'}")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
@@ -350,6 +506,26 @@ def main():
             fh.write(f"important_count={sum(n['important'] for n in to_alert)}\n")
     # One broken source must not stop the others, but should still turn the run red.
     return 1 if failures else 0
+
+
+def test_item(state, item_id_, post):
+    n = next((x for x in state["notices"] if x["id"] == item_id_), None)
+    if not n:
+        log(f"no saved item with id {item_id_}")
+        return 1
+    if not enrich.ready():
+        log("ANTHROPIC_API_KEY is not set: showing the plain template")
+    extract_text(n)
+    n2 = dict(n, ai=None)
+    enrich_item(n2)
+    print(post_caption(n2))
+    print(json.dumps(n2.get("ai"), ensure_ascii=False, indent=2))
+    if post:
+        if not telegram_ready():
+            log("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set")
+            return 1
+        log("posted" if alert(n2) else "NOT posted")
+    return 0
 
 
 if __name__ == "__main__":
