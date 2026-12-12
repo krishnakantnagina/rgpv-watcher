@@ -8,19 +8,22 @@ usable anywhere (website, Telegram, WhatsApp, a support bot, reels). Free where 
 
 ## Done and live
 - **Repo:** https://github.com/krishnakantnagina/rgpv-watcher (public). Commits use the noreply address.
-- **GitHub Actions** (`.github/workflows/watch.yml`) runs `watcher.py` every 30 min (`7,37 * * * *`)
+- **GitHub Actions** (`.github/workflows/watch.yml`) runs `watcher.py` every 5 min (`*/5 * * * *`)
   and commits `docs/` back. Keep-alive commit after 30 quiet days.
 - **GitHub Pages** serves `docs/`: https://krishnakantnagina.github.io/rgpv-watcher/
   - `notices.json` (everything), `feed.xml` (RSS), `knowledge.json` (compact index for bots),
     `files/<id>.pdf` (saved PDFs), `kb/<id>.txt` (PDF text)
 - **11 sources** (`sources.py`), with three schedules:
   - Fast (every run): home notices, academic calendar, results, rgpvdiploma.in
-  - Slow (every 2 hours): timetable, B.Tech scheme and syllabus
-  - Daily (7 AM IST): forms, ordinances, fees, admission, student welfare
+  - Slow (every 2 hours, first 15 min): timetable, B.Tech scheme and syllabus
+  - Daily (7:00-7:15 AM IST): forms, ordinances, fees, admission, student welfare
 - **Seeded:** 710 items were saved on the first check without alerts (`backlog: true`), along with
   103 PDFs (126 MB). Alerts only fire for items found after that.
 - **Notifications:**
-  - GitHub issue per new item, which emails the owner and pushes to the GitHub app. Needs no setup.
+  - **Telegram only (user's choice, 2026-12-13):** alerts go to the user's chat with @rgpvupdateBot
+    (TELEGRAM_CHAT_ID 5902978732). Nothing is sent when nothing is new. Failed sources don't turn
+    the run red (a red run emails the owner).
+  - GitHub issues are OFF; set the repo variable `GITHUB_NOTIFY=1` to turn them back on.
   - Telegram post with PDF and note. Needs secrets.
   - A private archive channel that stores the file_id. Needs secrets.
 - **Claude notes** (`enrich.py`): Hinglish note, English summary, key dates, audience, tags and

@@ -296,7 +296,9 @@ def archive(n):
 # Each new item opens an issue in this repo. GitHub then emails the owner and pushes to the
 # GitHub mobile app. Uses the workflow's own GITHUB_TOKEN, so there is nothing to set up.
 def github_ready():
-    return bool(os.environ.get("GITHUB_TOKEN") and os.environ.get("GITHUB_REPOSITORY"))
+    # Off unless GITHUB_NOTIFY=1: issues make GitHub send emails, and the owner wants Telegram only.
+    return bool(os.environ.get("GITHUB_NOTIFY") == "1" and os.environ.get("GITHUB_TOKEN")
+                and os.environ.get("GITHUB_REPOSITORY"))
 
 
 def gh_api(method, path, body=None):
@@ -470,10 +472,12 @@ def save_state(state):
 def due(schedule, now):
     if schedule == "fast":
         return True
-    if schedule == "slow":   # the run in the first half of every even hour
-        return now.hour % 2 == 0 and now.minute < 30
-    if schedule == "daily":  # the run between 7:00 and 7:30 AM IST
-        return now.hour == 7 and now.minute < 30
+    # Runs come every 5 minutes, but GitHub sometimes starts them late or skips one,
+    # so each window is 15 minutes wide (a source may be checked 2-3 times in it).
+    if schedule == "slow":   # every even hour, first 15 minutes
+        return now.hour % 2 == 0 and now.minute < 15
+    if schedule == "daily":  # 7:00-7:15 AM IST
+        return now.hour == 7 and now.minute < 15
     return False
 
 
@@ -626,8 +630,14 @@ def main():
         with open(out, "a", encoding="utf-8") as fh:
             fh.write(f"new_count={len(to_alert)}\n")
             fh.write(f"important_count={sum(n['important'] for n in to_alert)}\n")
-    # One broken source must not stop the others, but should still turn the run red.
-    return 1 if failures else 0
+    # A failed source is only logged: a red run makes GitHub send an email, and RGPV
+    # often refuses a request for a few minutes. The next run 5 minutes later tries again.
+    if failures:
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write(f"Could not check: {', '.join(failures)}\n")
+    return 0
 
 
 def test_item(state, item_id_, post):
