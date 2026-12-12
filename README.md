@@ -27,6 +27,12 @@ To add a program, edit the lists at the bottom of `sources.py`.
 
 It runs free on GitHub Actions. It needs two libraries (`pip install -r requirements.txt`): `pypdf` to read PDF text and `anthropic` for the notes.
 
+## Notifications
+- **GitHub (works with no setup):** each new item opens an issue in this repo. GitHub emails you and pushes it to the GitHub mobile app. Open issues work as your "unread" list: close one when you've seen it. If a source breaks, a "Source failing" issue opens, and it closes by itself when the source works again.
+  - To make sure they reach you: on the repo page, click **Watch → All Activity**. Then install the GitHub app and allow its notifications.
+  - Test: Actions → Watch RGPV notices → Run workflow → tick **Send a test notification**.
+- **Telegram:** once the secrets below are added.
+
 ## What happens to a new item
 1. **Saved:** the file goes to `docs/files/`, and its text (when the PDF has a text layer) to `docs/kb/<id>.txt`.
 2. **Claude note:** Claude reads the PDF (scanned ones too) and writes a short Hinglish note, an English summary, the key dates, who it affects, and whether it's worth a reel. This needs the `ANTHROPIC_API_KEY` secret; without it, posts use a plain template.

@@ -3,10 +3,16 @@ name: Watch RGPV notices
 on:
   schedule:
     - cron: "7,37 * * * *"   # every 30 min (GitHub may start a run a few minutes late)
-  workflow_dispatch: {}      # "Run workflow" button for manual checks
+  workflow_dispatch:         # "Run workflow" button for manual checks
+    inputs:
+      test_notify:
+        description: "Send a test notification for the newest notice (nothing is checked)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  issues: write     # each new item opens an issue = email + GitHub app notification
 
 concurrency:
   group: watcher
@@ -35,7 +41,8 @@ jobs:
           TELEGRAM_ARCHIVE_CHAT_ID: ${{ secrets.TELEGRAM_ARCHIVE_CHAT_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
-        run: python watcher.py
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python watcher.py ${{ inputs.test_notify && '--test-notify latest' || '' }}
 
       - name: Save new notices to the repo
         if: always()   # keep what other sources found even if one source failed

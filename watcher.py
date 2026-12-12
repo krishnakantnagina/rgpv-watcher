@@ -292,6 +292,95 @@ def archive(n):
     return bool(ref)
 
 
+# ---------------------------------------------------------------- github notifications
+# Each new item opens an issue in this repo. GitHub then emails the owner and pushes to the
+# GitHub mobile app. Uses the workflow's own GITHUB_TOKEN, so there is nothing to set up.
+def github_ready():
+    return bool(os.environ.get("GITHUB_TOKEN") and os.environ.get("GITHUB_REPOSITORY"))
+
+
+def gh_api(method, path, body=None):
+    url = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}{path}"
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method, headers={
+        "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+        "Accept": "application/vnd.github+json", "User-Agent": UA,
+        "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        log(f"  github {method} {path} failed: {e.code} {e.read()[:200]!r}")
+    except Exception as e:
+        log(f"  github {method} {path} failed: {e}")
+    return None
+
+
+def gh_issue(title, body, labels):
+    r = gh_api("POST", "/issues", {"title": title[:250], "body": body, "labels": labels})
+    if r is None:  # e.g. a label problem: try once more without labels
+        r = gh_api("POST", "/issues", {"title": title[:250], "body": body})
+    return r.get("number") if r else None
+
+
+def mention():
+    owner = os.environ.get("GITHUB_REPOSITORY_OWNER")
+    return f"\n\ncc @{owner}" if owner else ""
+
+
+def md_links(n):
+    pages = os.environ.get("PAGES_BASE_URL", "").rstrip("/")
+    out = []
+    if n.get("official_url"):
+        out.append(f"[Official link]({n['official_url']})")
+    if n.get("link"):
+        out.append(f"[Open the page]({n['link']})")
+    if pages and n.get("file"):
+        out.append(f"[Saved copy]({pages}/{n['file']})")
+    return " · ".join(out) or "(no link)"
+
+
+def notify_github(n):
+    ai = n.get("ai") or {}
+    lines = [f"**{n['label']}** · `{n['category']}` · first seen {n['first_seen'][:16].replace('T', ' ')} IST", ""]
+    if ai.get("note"):
+        lines += [ai["note"], ""]
+    if ai.get("key_dates"):
+        lines += ["**Key dates**"] + [f"- {d['date']}: {d['what']}" for d in ai["key_dates"]] + [""]
+    if ai.get("audience"):
+        lines += [f"**For:** {ai['audience']}", ""]
+    lines.append(md_links(n))
+    if n.get("video"):
+        lines += ["", f"🎬 Reel idea: {n['video'].get('angle') or 'worth a reel'}"]
+    emoji = EMOJI.get(n["category"], "📢")
+    labels = ["rgpv", n["category"]] + (["important"] if n.get("important") else [])
+    num = gh_issue(f"{emoji} {n['title']}", "\n".join(lines) + mention(), labels)
+    if num:
+        n["gh_issue"] = num
+    return bool(num)
+
+
+def sync_failure_issues(failures, checked):
+    """One open issue per broken source; closed again when the source works."""
+    open_issues = gh_api("GET", "/issues?state=open&labels=watcher-error&per_page=100") or []
+    by_source = {}
+    for i in open_issues:
+        m = re.match(r"Source failing: (\S+)", i.get("title", ""))
+        if m:
+            by_source[m.group(1)] = i["number"]
+    for name, err in failures.items():
+        if name not in by_source:
+            gh_issue(f"Source failing: {name}",
+                     f"The watcher could not read **{name}**:\n\n```\n{err[:1500]}\n```\n\n"
+                     "The other sources keep working. RGPV may be down or the page layout changed. "
+                     "This issue closes by itself when the source works again." + mention(),
+                     ["watcher-error"])
+    for name in checked:
+        if name not in failures and name in by_source:
+            gh_api("POST", f"/issues/{by_source[name]}/comments", {"body": "Working again."})
+            gh_api("PATCH", f"/issues/{by_source[name]}", {"state": "closed"})
+
+
 # ---------------------------------------------------------------- knowledge
 def extract_text(n):
     """Saves the file's text to docs/kb/<id>.txt once. Free; scanned PDFs give nothing."""
@@ -391,6 +480,7 @@ def main():
     ap.add_argument("--only", help="comma-separated source names")
     ap.add_argument("--test-note", metavar="ID", help="write the note for a saved item and print it")
     ap.add_argument("--test-post", metavar="ID", help="write the note for a saved item and post it")
+    ap.add_argument("--test-notify", metavar="ID", help="send every notification for a saved item ('latest' = newest notice)")
     args = ap.parse_args()
 
     DOCS.mkdir(exist_ok=True)
@@ -399,6 +489,8 @@ def main():
     for n in state["notices"]:  # upgrade items from the first version
         n.setdefault("source", "home")
         n.setdefault("label", "Notice")
+    if args.test_notify:
+        return test_notify(state, args.test_notify)
     test_id = args.test_note or args.test_post
     if test_id:
         return test_item(state, test_id, post=bool(args.test_post))
@@ -414,11 +506,17 @@ def main():
     log("checking:", ", ".join(names))
 
     client = Client()
-    home = client.get_text(S.RGPV)
+    to_alert, failures = [], {}
+    try:
+        home = client.get_text(S.RGPV)
+    except Exception as e:  # RGPV down: one alert, and only the diploma site is checked
+        log(f"[rgpv.ac.in] FAILED: {e}")
+        failures["rgpv.ac.in"] = str(e)
+        home = ""
+        names = [n for n in names if n == "diploma"]
     ctx = {"home": home,
            "common": {S.absolute(S.RGPV, h) for h, _, _ in S.anchors(home) if h and not h.startswith("javascript")}}
 
-    to_alert, failures = [], []
     for name in names:
         fetch, _sched, default_cat, label = S.SOURCES[name]
         first = name not in seeded
@@ -426,7 +524,7 @@ def main():
             found = fetch(client, ctx)
         except Exception as e:
             log(f"[{name}] FAILED: {e}")
-            failures.append(name)
+            failures[name] = str(e)
             continue
         new = [f for f in found if item_id(name, f.key) not in known]
         backlog = first or len(new) > MAX_NEW_PER_SOURCE
@@ -448,6 +546,10 @@ def main():
             known.add(n["id"])
             if not backlog:
                 to_alert.append(n)
+        if backlog and not first and github_ready() and not args.dry_run:
+            gh_issue(f"⚠️ {len(new)} new items at once in {label}",
+                     "Saved without separate alerts; the RGPV page may have been reorganised. "
+                     f"See the [list]({os.environ.get('PAGES_BASE_URL', '')}/)." + mention(), ["rgpv"])
         if backlog and not first and telegram_ready() and not args.dry_run:
             send_text(f"⚠️ RGPV watcher: {len(new)} new items at once in <b>{html.escape(label)}</b>. "
                       "Saved without separate alerts; the page may have been reorganised.")
@@ -458,12 +560,24 @@ def main():
     for n in state["notices"]:  # free, local: pull text out of every saved PDF once
         extract_text(n)
     save_state(state)
-    if not args.dry_run:
+    if to_alert and not args.dry_run:
         for n in to_alert[:MAX_ALERTS]:
             enrich_item(n)
             if n.get("ai"):
                 n["whatsapp"] = "pending"   # picked up by the Social Hub on the laptop
         save_state(state)
+
+    if to_alert and github_ready() and not args.dry_run:
+        for n in to_alert[:MAX_ALERTS]:
+            log(f"  github: {'issue opened' if notify_github(n) else 'NOT opened'} - {n['title'][:60]}")
+            time.sleep(2)  # GitHub limits how fast issues can be created
+        rest = to_alert[MAX_ALERTS:]
+        if rest:
+            gh_issue(f"📢 {len(rest)} more RGPV updates",
+                     "\n".join(f"- {n['title']} ({md_links(n)})" for n in rest[:60]) + mention(), ["rgpv"])
+        save_state(state)
+    if github_ready() and not args.dry_run:
+        sync_failure_issues(failures, names + ([] if "rgpv.ac.in" in failures else ["rgpv.ac.in"]))
 
     if to_alert and telegram_ready() and not args.dry_run:
         for n in to_alert[:MAX_ALERTS]:
@@ -498,7 +612,7 @@ def main():
         log(f"archive: {done} files sent, {left} still to send")
         save_state(state)
 
-    log(f"done: {client.count} requests to RGPV, {len(to_alert)} new, failed: {failures or 'none'}")
+    log(f"done: {client.count} requests to RGPV, {len(to_alert)} new, failed: {', '.join(failures) or 'none'}")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a", encoding="utf-8") as fh:
@@ -526,6 +640,32 @@ def test_item(state, item_id_, post):
             return 1
         log("posted" if alert(n2) else "NOT posted")
     return 0
+
+
+def test_notify(state, item_id_):
+    """Sends one saved item through every channel that is set up, marked as a test."""
+    pool = [x for x in state["notices"] if x["source"] == "home"] or state["notices"]
+    n = pool[0] if item_id_ == "latest" else next((x for x in state["notices"] if x["id"] == item_id_), None)
+    if not n:
+        log(f"no saved item with id {item_id_}")
+        return 1
+    n = dict(n, title="[TEST] " + n["title"], ai=None)
+    extract_text(n)
+    enrich_item(n)
+    ok = True
+    if github_ready():
+        r = notify_github(n)
+        log(f"github issue: {'#' + str(n.get('gh_issue')) if r else 'FAILED'}")
+        ok &= r
+    else:
+        log("github: not available (runs only inside GitHub Actions)")
+    if telegram_ready():
+        r = alert(n)
+        log(f"telegram post: {'sent' if r else 'FAILED'}")
+        ok &= r
+    else:
+        log("telegram: not set up (no TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID)")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
