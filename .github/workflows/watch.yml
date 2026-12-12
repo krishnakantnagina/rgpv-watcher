@@ -2,7 +2,7 @@ name: Watch RGPV notices
 
 on:
   schedule:
-    - cron: "*/5 * * * *"    # every 5 min, GitHub's shortest (it may start a run late or skip one when busy)
+    - cron: "*/10 * * * *"   # every 10 min (backup; the main timer is cron-job.org calling "Run workflow")
   workflow_dispatch:         # "Run workflow" button for manual checks
     inputs:
       test_notify:

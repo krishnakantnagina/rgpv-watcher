@@ -8,7 +8,7 @@ usable anywhere (website, Telegram, WhatsApp, a support bot, reels). Free where 
 
 ## Done and live
 - **Repo:** https://github.com/krishnakantnagina/rgpv-watcher (public). Commits use the noreply address.
-- **GitHub Actions** (`.github/workflows/watch.yml`) runs `watcher.py` every 5 min (`*/5 * * * *`)
+- **GitHub Actions** (`.github/workflows/watch.yml`) runs `watcher.py` every 10 min (cron-job.org triggers the run; GitHub cron `*/10` is a backup that had not fired as of 2026-12-13)
   and commits `docs/` back. Keep-alive commit after 30 quiet days.
 - **GitHub Pages** serves `docs/`: https://krishnakantnagina.github.io/rgpv-watcher/
   - `notices.json` (everything), `feed.xml` (RSS), `knowledge.json` (compact index for bots),
