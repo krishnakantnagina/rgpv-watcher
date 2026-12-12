@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RGPV notices</title>
+<title>RGPV updates</title>
 <link rel="alternate" type="application/rss+xml" title="RGPV notices" href="feed.xml">
 <style>
   :root { color-scheme: light dark; --line: #8884; --muted: #888; --accent: #d9480f; }
@@ -24,23 +24,29 @@
 </style>
 </head>
 <body>
-<h1>RGPV notices</h1>
-<p class="sub">Copied from the "Important Notice" box on rgpv.ac.in every 30 minutes. Unofficial: always check the
-  official link. <a href="notices.json">JSON</a> · <a href="feed.xml">RSS</a></p>
+<h1>RGPV updates</h1>
+<p class="sub">Notices, timetables, syllabus, academic calendar, results, diploma notices and more, checked on
+  rgpv.ac.in and rgpvdiploma.in every 30 minutes. Unofficial: always check the official link.
+  <a href="notices.json">JSON</a> · <a href="feed.xml">RSS</a></p>
+<label class="sub"><input type="checkbox" id="old"> Also show items that were already there when watching began</label>
 <div class="filters" id="filters"></div>
 <ul id="list"><li>Loading…</li></ul>
 <script>
 const list = document.getElementById('list'), filters = document.getElementById('filters');
 let all = [], current = 'all';
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const old = document.getElementById('old');
+old.onchange = render;
 function render() {
-  const rows = all.filter(n => current === 'all' || (current === 'important' ? n.important : n.category === current));
+  const rows = all.filter(n => (old.checked || !n.backlog || n.source === 'home') &&
+    (current === 'all' || (current === 'important' ? n.important : n.category === current)));
   list.innerHTML = rows.length ? rows.map(n => `
     <li class="${n.important ? 'imp' : ''}">
       <div class="t">${esc(n.title)}</div>
-      <div class="m"><span class="tag">${esc(n.category)}</span>
+      <div class="m"><span class="tag">${esc(n.category)}</span><span>${esc(n.label || 'Notice')}</span>
         <span>${new Date(n.first_seen).toLocaleString('en-IN', {dateStyle: 'medium', timeStyle: 'short'})}</span>
-        ${n.official_url ? `<a href="${esc(n.official_url)}" target="_blank" rel="noopener">Official</a>` : ''}
+        ${n.official_url ? `<a href="${esc(n.official_url)}" target="_blank" rel="noopener">Official</a>`
+          : n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener">Page</a>` : ''}
         ${n.file ? `<a href="${esc(n.file)}" target="_blank" rel="noopener">Saved copy</a>` : ''}</div>
     </li>`).join('') : '<li>No notices in this category.</li>';
   filters.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.c === current));

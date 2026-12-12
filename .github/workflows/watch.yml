@@ -32,6 +32,7 @@ jobs:
         run: python watcher.py
 
       - name: Save new notices to the repo
+        if: always()   # keep what other sources found even if one source failed
         run: |
           git config user.name "rgpv-watcher"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -46,6 +47,7 @@ jobs:
       # GitHub pauses scheduled runs after 60 days without a commit.
       # If RGPV is quiet for 30 days, make an empty commit to stay active.
       - name: Keep the schedule alive
+        if: always()
         run: |
           last=$(git log -1 --format=%ct)
           if [ $(( $(date +%s) - last )) -gt 2592000 ]; then

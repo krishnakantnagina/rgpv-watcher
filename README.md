@@ -1,11 +1,29 @@
-# RGPV notice watcher
+# RGPV watcher
 
-Every 30 minutes it checks the **Important Notice** box on https://www.rgpv.ac.in/ for new notices. For each new one it:
+It watches the RGPV websites for new student updates. For each new item it:
 
-1. Finds the PDF behind it and downloads it to `docs/files/`.
-2. Labels it: timetable, result, exam, admission, scholarship, sports or other. The first five are marked **important**.
-3. Sends it to Telegram (the PDF itself, plus the official link).
+1. Finds the file behind it and downloads it to `docs/files/`.
+2. Labels it: timetable, result, exam, admission, scholarship, syllabus, calendar, forms, rules, sports or other. The first seven are marked **important**.
+3. Sends it to Telegram (the file itself, plus the official link).
 4. Updates `docs/notices.json` (the free API), `docs/feed.xml` (RSS) and `docs/index.html` (a web page with filters).
+
+## What it watches
+
+| Source name | Page | How often |
+|---|---|---|
+| `home` | Homepage "Important Notice" box | every 30 min |
+| `calendar` | Academic Calendar | every 30 min |
+| `results` | result.rgpv.ac.in (programs and result links) | every 30 min |
+| `diploma` | rgpvdiploma.in "Important Notices" | every 30 min |
+| `timetable` | Time Table page for B.Tech, Diploma, MBA, MCA, B.Pharm | every 2 hours |
+| `syllabus` | Scheme and Syllabus lists for B.Tech | every 2 hours |
+| `forms`, `ordinance`, `fees`, `admission`, `welfare` | Download forms, ordinances, fee structure, UG admission, student welfare | daily, 7 AM IST |
+
+To add a program, edit the lists at the bottom of `sources.py`.
+
+**First check of a source:** what is already on the page is saved without alerts (otherwise you'd get hundreds of messages) and is marked `"backlog": true`. Plain-link files are downloaded then; syllabus and ordinance files are only downloaded when a new one appears, because each one costs extra requests to RGPV.
+
+**Safety limits:** if more than 25 new items appear in one source at once, that's probably RGPV reorganising a page, so they're saved without alerts and you get one warning message instead. At most 15 alerts are sent per run; the rest come as one summary.
 
 It runs free on GitHub Actions. It uses only Python's standard library, so there's nothing to install.
 
@@ -41,13 +59,16 @@ The first run saves the notices already on the site without alerting (otherwise 
 
 ## Running it on your PC
 ```powershell
-python watcher.py --dry-run   # finds and downloads, sends nothing
-python watcher.py             # sends alerts if TELEGRAM_* are set
+python watcher.py --dry-run          # finds and downloads, sends nothing
+python watcher.py --all --dry-run    # every source now, ignoring schedules
+python watcher.py --only timetable   # one source
+python watcher.py                    # sends alerts if TELEGRAM_* are set
 ```
 
 ## Things to know
 - **Be gentle with RGPV.** The watcher waits 3 seconds between requests. RGPV returns 403 errors to fast clients, so keep the 30-minute schedule.
 - **GitHub schedules can run late**, by 5–20 minutes when GitHub is busy.
-- **New notices are spotted by title.** If RGPV re-uploads a notice with the same title and a new PDF, it isn't caught. That's rare.
-- **If the homepage layout changes**, the run fails with "no notices found". GitHub emails you about failed runs.
+- **New items are spotted by title (or file address).** If RGPV re-uploads a file with the same title, it isn't caught. That's rare.
+- **The timetable page is often empty.** RGPV takes timetables off the page after a while, even though the PDFs stay online. The watcher saves each one when it appears.
+- **If a page's layout changes**, that source fails, the run turns red and GitHub emails you. The other sources keep working.
 - **Repo size.** PDFs are stored in the repo. At RGPV's pace that's a few hundred MB a year, which is fine for GitHub (soft limit about 1 GB). Old files can move to Releases later.
