@@ -33,8 +33,13 @@ SCHEMA = {
         "tags": {"type": "array", "items": {"type": "string"}},
         "video_worthy": {"type": "boolean"},
         "video_angle": {"type": "string", "description": "One line: the hook for a short reel, or empty"},
+        "questions": {"type": "array", "description": "3-5 questions a student might ask that this document answers, "
+                      "each with a short answer taken from the document", "items": {
+            "type": "object",
+            "properties": {"q": {"type": "string"}, "a": {"type": "string"}},
+            "required": ["q", "a"], "additionalProperties": False}},
     },
-    "required": ["note", "summary", "key_dates", "audience", "tags", "video_worthy", "video_angle"],
+    "required": ["note", "summary", "key_dates", "audience", "tags", "video_worthy", "video_angle", "questions"],
     "additionalProperties": False,
 }
 

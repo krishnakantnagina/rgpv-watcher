@@ -9,6 +9,10 @@ on:
         description: "Send a test notification for the newest notice (nothing is checked)"
         type: boolean
         default: false
+      find_chat:
+        description: "Show my Telegram chat ID (message the bot first)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -42,7 +46,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python watcher.py ${{ inputs.test_notify && '--test-notify latest' || '' }}
+        run: python watcher.py ${{ inputs.find_chat && '--find-chat' || (inputs.test_notify && '--test-notify latest' || '') }}
 
       - name: Save new notices to the repo
         if: always()   # keep what other sources found even if one source failed
@@ -55,6 +59,20 @@ jobs:
           else
             git commit -m "Notices: ${{ steps.watch.outputs.new_count || 0 }} new"
             git push
+          fi
+
+      # docs/rgpv.db is rebuilt from the saved notices; publishing it as a release file keeps
+      # the 2-3 MB binary out of git history. Stable link: releases/download/knowledge/rgpv.db
+      - name: Publish knowledge database
+        if: always() && !inputs.find_chat
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -f docs/rgpv.db ] || python kbdb.py
+          if ! gh release view knowledge >/dev/null 2>&1; then
+            gh release create knowledge --title "Knowledge database" --notes "Rebuilt automatically. See DATABASE.md." docs/rgpv.db
+          elif [ "${{ steps.watch.outputs.new_count || 0 }}" != "0" ]; then
+            gh release upload knowledge docs/rgpv.db --clobber
           fi
 
       # GitHub pauses scheduled runs after 60 days without a commit.

@@ -1,2 +1,4 @@
 __pycache__/
 .env
+docs/rgpv.db
+docs/rgpv.tmp

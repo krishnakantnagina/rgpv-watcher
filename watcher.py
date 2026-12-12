@@ -459,6 +459,11 @@ def save_state(state):
     # The feed only lists real news, not the first-check backlog.
     write_feed([n for n in state["notices"] if not n.get("backlog")])
     write_knowledge(state["notices"])
+    try:
+        import kbdb
+        kbdb.build(state["notices"])
+    except Exception as e:  # the database is a bonus; never lose notices over it
+        log(f"knowledge db: {type(e).__name__}: {e}")
 
 
 # ---------------------------------------------------------------- schedule
@@ -480,6 +485,7 @@ def main():
     ap.add_argument("--only", help="comma-separated source names")
     ap.add_argument("--test-note", metavar="ID", help="write the note for a saved item and print it")
     ap.add_argument("--test-post", metavar="ID", help="write the note for a saved item and post it")
+    ap.add_argument("--find-chat", action="store_true", help="print chats that messaged the bot (to get TELEGRAM_CHAT_ID)")
     ap.add_argument("--test-notify", metavar="ID", help="send every notification for a saved item ('latest' = newest notice)")
     args = ap.parse_args()
 
@@ -489,6 +495,8 @@ def main():
     for n in state["notices"]:  # upgrade items from the first version
         n.setdefault("source", "home")
         n.setdefault("label", "Notice")
+    if args.find_chat:
+        return find_chat()
     if args.test_notify:
         return test_notify(state, args.test_notify)
     test_id = args.test_note or args.test_post
@@ -639,6 +647,27 @@ def test_item(state, item_id_, post):
             log("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set")
             return 1
         log("posted" if alert(n2) else "NOT posted")
+    return 0
+
+
+def find_chat():
+    """List chats that recently messaged the bot or added it, so the owner can copy the chat ID."""
+    if not os.environ.get("TELEGRAM_BOT_TOKEN"):
+        log("TELEGRAM_BOT_TOKEN not set")
+        return 1
+    updates = tg_call("getUpdates", {"limit": "100"}) or []
+    chats = {}
+    for u in updates:
+        for key in ("message", "channel_post", "my_chat_member", "edited_message"):
+            c = (u.get(key) or {}).get("chat")
+            if c:
+                chats[c["id"]] = c.get("title") or " ".join(x for x in (c.get("first_name"), c.get("last_name")) if x) or c.get("username")
+                chats[c["id"]] = f"{chats[c['id']]} ({c['type']})"
+    if not chats:
+        log("No chats yet. Open your bot in Telegram, press Start and send 'hi', then run this again.")
+        return 1
+    for cid, name in chats.items():
+        log(f"chat id {cid}  ->  {name}")
     return 0
 
 

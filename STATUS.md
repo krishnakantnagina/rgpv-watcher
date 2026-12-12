@@ -25,6 +25,11 @@ usable anywhere (website, Telegram, WhatsApp, a support bot, reels). Free where 
   - A private archive channel that stores the file_id. Needs secrets.
 - **Claude notes** (`enrich.py`): Hinglish note, English summary, key dates, audience, tags and
   video_worthy, for new items only. Model: `CLAUDE_MODEL` env, default `claude-opus-5-5`.
+- **Knowledge database** (`kbdb.py`, details in `DATABASE.md`): SQLite `docs/rgpv.db`, rebuilt from
+  `notices.json` + `kb/*.txt` after each save. Tables: notices, chunks (contextual), dates, facets
+  (program/branch/semester/exam/topic), questions (from Claude), related, plus an FTS5 `search` index.
+  It is not committed (too big for git history); the workflow publishes it as the release file
+  `releases/download/knowledge/rgpv.db`. Try it: `python kbdb.py search "exam form"`.
 - **Queues for the laptop:**
   - `whatsapp: "pending"` on items that got a note
   - `video: {status: "pending", angle}` on reel-worthy items
@@ -33,7 +38,9 @@ usable anywhere (website, Telegram, WhatsApp, a support bot, reels). Free where 
 GitHub secrets (Settings → Secrets → Actions). Nothing breaks without them; those parts just skip.
 - `TELEGRAM_BOT_TOKEN`: make the bot with @BotFather and add it as admin of @paperwala_official and
   of the archive channel.
-- `TELEGRAM_CHAT_ID` = `@paperwala_official` (the user chose the main channel).
+- `TELEGRAM_CHAT_ID`: **for now the user's own chat with the bot** (personal alerts, 2026-12-13).
+  Get it with Actions → Run workflow → "Show my Telegram chat ID", after pressing Start in the bot.
+  Later switch it to `@paperwala_official` (the channel the user chose for public posts).
 - `TELEGRAM_ARCHIVE_CHAT_ID`: a new private channel; its id looks like `-100…`.
 - `ANTHROPIC_API_KEY` (platform.claude.com, billed separately from the Claude subscription).
 
