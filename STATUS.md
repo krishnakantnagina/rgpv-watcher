@@ -37,6 +37,12 @@ usable anywhere (website, Telegram, WhatsApp, a support bot, reels). Free where 
   - `whatsapp: "pending"` on items that got a note
   - `video: {status: "pending", angle}` on reel-worthy items
 
+## Paused
+- **PDF archive** to the private channel "RGPV Database" (id in secret TELEGRAM_ARCHIVE_CHAT_ID):
+  paused by the user on 2026-12-13 after 20 of 103 PDFs were sent. Restart by uncommenting the env
+  line in watch.yml.
+- **cron-job.org timer:** suggested because GitHub's schedule never fired; the user hasn't set it up.
+
 ## Waiting on the user
 GitHub secrets (Settings → Secrets → Actions). Nothing breaks without them; those parts just skip.
 - `TELEGRAM_BOT_TOKEN`: make the bot with @BotFather and add it as admin of @paperwala_official and
