@@ -651,23 +651,41 @@ def test_item(state, item_id_, post):
 
 
 def find_chat():
-    """List chats that recently messaged the bot or added it, so the owner can copy the chat ID."""
+    """List chats that messaged the bot, so the owner can copy the chat ID.
+    Writes the answer to the run's summary page too. Never fails the run."""
+    def say(text):
+        log(text)
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write(text + "\n\n")
+
     if not os.environ.get("TELEGRAM_BOT_TOKEN"):
-        log("TELEGRAM_BOT_TOKEN not set")
-        return 1
+        say("**No bot token.** Add the secret `TELEGRAM_BOT_TOKEN` (Settings -> Secrets and variables -> "
+            "Actions), spelled exactly like that, then run this again.")
+        return 0
+    me = tg_call("getMe", {})
+    if not me:
+        say("**The bot token was rejected by Telegram.** Copy it again from @BotFather (the whole "
+            "`123456:ABC...` line, no spaces) and update the `TELEGRAM_BOT_TOKEN` secret.")
+        return 0
+    say(f"Bot found: @{me.get('username')}")
+    tg_call("deleteWebhook", {})  # getUpdates returns nothing while a webhook is set
     updates = tg_call("getUpdates", {"limit": "100"}) or []
     chats = {}
     for u in updates:
         for key in ("message", "channel_post", "my_chat_member", "edited_message"):
             c = (u.get(key) or {}).get("chat")
             if c:
-                chats[c["id"]] = c.get("title") or " ".join(x for x in (c.get("first_name"), c.get("last_name")) if x) or c.get("username")
-                chats[c["id"]] = f"{chats[c['id']]} ({c['type']})"
+                name = c.get("title") or " ".join(x for x in (c.get("first_name"), c.get("last_name")) if x) \
+                    or c.get("username")
+                chats[c["id"]] = f"{name} ({c['type']})"
     if not chats:
-        log("No chats yet. Open your bot in Telegram, press Start and send 'hi', then run this again.")
-        return 1
+        say(f"**No messages yet.** In Telegram open @{me.get('username')}, press Start, send `hi`, "
+            "then run this again within a day.")
+        return 0
     for cid, name in chats.items():
-        log(f"chat id {cid}  ->  {name}")
+        say(f"chat id `{cid}`  ->  {name}")
     return 0
 
 
