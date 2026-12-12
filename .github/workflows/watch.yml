@@ -1,0 +1,54 @@
+name: Watch RGPV notices
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # every 30 min (GitHub may start a run a few minutes late)
+  workflow_dispatch: {}      # "Run workflow" button for manual checks
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watcher
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check RGPV
+        id: watch
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
+        run: python watcher.py
+
+      - name: Save new notices to the repo
+        run: |
+          git config user.name "rgpv-watcher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Notices: ${{ steps.watch.outputs.new_count || 0 }} new"
+            git push
+          fi
+
+      # GitHub pauses scheduled runs after 60 days without a commit.
+      # If RGPV is quiet for 30 days, make an empty commit to stay active.
+      - name: Keep the schedule alive
+        run: |
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt 2592000 ]; then
+            git commit --allow-empty -m "Keep-alive"
+            git push
+          fi
