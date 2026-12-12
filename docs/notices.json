@@ -16,7 +16,12 @@
       "important": false,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/09149b9d3bb0.txt"
+      "text_file": "kb/09149b9d3bb0.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 4,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADBGsd1jq_40__RHchueetcF2A9z0UAAIEJgAC-wHoVLUrjuRmbjlZPQQ"
+      }
     },
     {
       "id": "26360937b50e",
@@ -34,7 +39,12 @@
       "important": false,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/26360937b50e.txt"
+      "text_file": "kb/26360937b50e.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 5,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADBWsd1j-_iGy9f080DmYZStMTwtawAAIFJgAC-wHoVMzGMnyCBF7WPQQ"
+      }
     },
     {
       "id": "205defcfda63",
@@ -52,7 +62,12 @@
       "important": false,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/205defcfda63.txt"
+      "text_file": "kb/205defcfda63.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 6,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADBmsd1kToFOHLyBafqYVpKmM90XzkAAIGJgAC-wHoVLNL0hGsC-JlPQQ"
+      }
     },
     {
       "id": "78eac987d101",
@@ -70,7 +85,12 @@
       "important": false,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/78eac987d101.txt"
+      "text_file": "kb/78eac987d101.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 7,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADB2sd1kkZycGI7fq8US2R-uqBz5iUAAIHJgAC-wHoVFN5i3tT8K8zPQQ"
+      }
     },
     {
       "id": "e7eeecd65225",
@@ -88,7 +108,12 @@
       "important": false,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/e7eeecd65225.txt"
+      "text_file": "kb/e7eeecd65225.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 8,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADCGsd1k2qTuo3nduhxMd52vCxqArSAAIIJgAC-wHoVDIbIpq_X0kiPQQ"
+      }
     },
     {
       "id": "1cafc9c3ce43",
@@ -106,7 +131,12 @@
       "important": false,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/1cafc9c3ce43.txt"
+      "text_file": "kb/1cafc9c3ce43.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 9,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADCWsd1lEGkj1AdI3KyxeUKPF9VtaRAAIJJgAC-wHoVDLeLf9KPnCwPQQ"
+      }
     },
     {
       "id": "929b7b31297a",
@@ -124,7 +154,12 @@
       "important": false,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/929b7b31297a.txt"
+      "text_file": "kb/929b7b31297a.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 10,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADCmsd1lVOph6LNm2myKC5NLduu_lPAAIKJgAC-wHoVLDhUC1Luai_PQQ"
+      }
     },
     {
       "id": "bafa5565a0d3",
@@ -142,7 +177,12 @@
       "important": true,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/bafa5565a0d3.txt"
+      "text_file": "kb/bafa5565a0d3.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 11,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADC2sd1llj_H06p9woGYoNhGspwV8pAAIMJgAC-wHoVEqBaTP-0bJdPQQ"
+      }
     },
     {
       "id": "ffd1c6f8b3b4",
@@ -160,7 +200,12 @@
       "important": true,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/ffd1c6f8b3b4.txt"
+      "text_file": "kb/ffd1c6f8b3b4.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 12,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADDGsd1l51rrOa3Eo20_2aWRbeoOmsAAINJgAC-wHoVNHeySgUzdgfPQQ"
+      }
     },
     {
       "id": "27f7bd73b56a",
@@ -178,7 +223,12 @@
       "important": true,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/27f7bd73b56a.txt"
+      "text_file": "kb/27f7bd73b56a.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 13,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADDWsd1mMi1TQyaKlcJTMgEXELLRwMAAIOJgAC-wHoVP8bu77x9D83PQQ"
+      }
     },
     {
       "id": "fd0d13512d37",
@@ -195,7 +245,12 @@
       "alerted": false,
       "important": true,
       "backlog": true,
-      "text_checked": true
+      "text_checked": true,
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 14,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADDmsd1mdWN013ZUNDXLW6SwQlaNt-AAIPJgAC-wHoVMVq4WqOMxbPPQQ"
+      }
     },
     {
       "id": "fded9c34f1e4",
@@ -213,7 +268,12 @@
       "important": true,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/fded9c34f1e4.txt"
+      "text_file": "kb/fded9c34f1e4.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 15,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADD2sd1mzaD8ETd5Q34NYQ-HMqnlqnAAIQJgAC-wHoVCENd06D56EfPQQ"
+      }
     },
     {
       "id": "b7aaedb917f3",
@@ -1063,7 +1123,12 @@
       "important": false,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/e6aaedc53a80.txt"
+      "text_file": "kb/e6aaedc53a80.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 16,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADEGsd1nAau6bwuZEjUb1k4GBg3jK7AAIRJgAC-wHoVF_qWc4hzICGPQQ"
+      }
     },
     {
       "id": "647c529be39d",
@@ -1081,7 +1146,12 @@
       "important": false,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/647c529be39d.txt"
+      "text_file": "kb/647c529be39d.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 17,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADEWsd1nQaDxlf7dtzceFHnMFw1IN-AAISJgAC-wHoVJl2niRRqOOBPQQ"
+      }
     },
     {
       "id": "8a17618d6e2d",
@@ -1098,7 +1168,12 @@
       "alerted": false,
       "important": false,
       "backlog": true,
-      "text_checked": true
+      "text_checked": true,
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 18,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADEmsd1niVl6sixmQx7ZRnGnZZlQaWAAITJgAC-wHoVHWkSkxYVYaoPQQ"
+      }
     },
     {
       "id": "27359221f366",
@@ -1115,7 +1190,12 @@
       "alerted": false,
       "important": false,
       "backlog": true,
-      "text_checked": true
+      "text_checked": true,
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 19,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADE2sd1nxs7CgXjZrh8n-QfUIZXT8OAAIUJgAC-wHoVFdv4-BMK_qtPQQ"
+      }
     },
     {
       "id": "8a720ff9540d",
@@ -1133,7 +1213,12 @@
       "important": false,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/8a720ff9540d.txt"
+      "text_file": "kb/8a720ff9540d.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 20,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADFGsd1oDWmVKKL7boQdDzIj5MPl-AAAIVJgAC-wHoVGW2D5N_uUPlPQQ"
+      }
     },
     {
       "id": "1c28edc9e49a",
@@ -1151,7 +1236,12 @@
       "important": false,
       "backlog": true,
       "text_checked": true,
-      "text_file": "kb/1c28edc9e49a.txt"
+      "text_file": "kb/1c28edc9e49a.txt",
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 21,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADFWsd1oQSGjZK57jb31Q4U0xhre2uAAIWJgAC-wHoVLjKonX6o5gpPQQ"
+      }
     },
     {
       "id": "fa6c76401ac3",
@@ -1168,7 +1258,12 @@
       "alerted": false,
       "important": false,
       "backlog": true,
-      "text_checked": true
+      "text_checked": true,
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 22,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADFmsd1omMCVjhyQ04y86pGcNO3fAzAAIXJgAC-wHoVBlUkWyJqHnYPQQ"
+      }
     },
     {
       "id": "07646d85ca11",
@@ -1185,7 +1280,12 @@
       "alerted": false,
       "important": false,
       "backlog": true,
-      "text_checked": true
+      "text_checked": true,
+      "tg_archive": {
+        "chat": "-1006002103755",
+        "message_id": 23,
+        "file_id": "BQACAgUAAyEGAAMBZcDVywADF2sd1o2oeOdU519MEcXcwGVUfaVBAAIYJgAC-wHoVFY-H2XUdrrlPQQ"
+      }
     },
     {
       "id": "e45dbf8cc1a1",
