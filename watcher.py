@@ -5,9 +5,9 @@ syllabus, academic calendar, results, diploma notices, forms, ordinances, fees,
 admission), saves their files, sends Telegram alerts, and writes
 docs/notices.json + docs/feed.xml (served by GitHub Pages as a free API).
 
-Schedules (the GitHub workflow runs this every 30 min):
-    fast   every run         homepage notices, calendar, results, diploma
-    slow   every 2 hours     timetables, syllabus
+Schedules (the GitHub workflow runs this every 10 min, when GitHub starts it):
+    fast   every run         homepage notices, calendar, results, diploma, timetables
+    slow   every 2 hours     syllabus
     daily  once a day (7 AM) forms, ordinance, fees, admission, welfare
 A source that has never been checked runs on the next run, whatever its schedule.
 
@@ -101,6 +101,8 @@ class Client:
             self.last = time.time()
             self.count += 1
             try:
+                # RGPV file links can contain spaces; encode them (already-encoded %xx is kept)
+                url = urllib.parse.quote(url, safe=":/?&=%#+;,@!$'()*~")
                 req = urllib.request.Request(url, data=data, headers={"User-Agent": UA})
                 with self.op.open(req, timeout=60) as r:
                     return r.read(), r.headers.get("Content-Type", "")
@@ -471,15 +473,17 @@ def save_state(state):
 
 
 # ---------------------------------------------------------------- schedule
-def due(schedule, now):
+def due(schedule, now, last=None):
+    """GitHub starts runs irregularly, so 'slow' and 'daily' go by time since the last check."""
     if schedule == "fast":
         return True
-    # Runs come every 5 minutes, but GitHub sometimes starts them late or skips one,
-    # so each window is 15 minutes wide (a source may be checked 2-3 times in it).
-    if schedule == "slow":   # every even hour, first 15 minutes
-        return now.hour % 2 == 0 and now.minute < 15
-    if schedule == "daily":  # 7:00-7:15 AM IST
-        return now.hour == 7 and now.minute < 15
+    if not last:
+        return True
+    gap = now - datetime.fromisoformat(last)
+    if schedule == "slow":   # every 2 hours
+        return gap >= timedelta(hours=2) - timedelta(minutes=5)
+    if schedule == "daily":  # once a day, from 7 AM IST
+        return now.hour >= 7 and datetime.fromisoformat(last).date() < now.date()
     return False
 
 
@@ -515,8 +519,9 @@ def main():
     if args.only:
         names = [s.strip() for s in args.only.split(",")]
     else:
+        last = state.setdefault("last_check", {})
         names = [s for s, (_, sched, _, _) in S.SOURCES.items()
-                 if args.all or s not in seeded or due(sched, now)]
+                 if args.all or s not in seeded or due(sched, now, last.get(s))]
     log("checking:", ", ".join(names))
 
     client = Client()
@@ -568,6 +573,7 @@ def main():
             send_text(f"⚠️ RGPV watcher: {len(new)} new items at once in <b>{html.escape(label)}</b>. "
                       "Saved without separate alerts; the page may have been reorganised.")
         seeded.add(name)
+        state.setdefault("last_check", {})[name] = stamp
         state["sources_seeded"] = sorted(seeded)
         save_state(state)  # after each source, so a crash loses nothing
 

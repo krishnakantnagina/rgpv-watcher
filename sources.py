@@ -250,7 +250,7 @@ SOURCES = {
     "calendar":  (link_page("Academics/frm_AcademicCalender.aspx"), "fast", "calendar", "Academic calendar"),
     "results":   (results, "fast", "result", "Results"),
     "diploma":   (link_page("", base=DIPLOMA, use_common=False), "fast", None, "Diploma (rgpvdiploma.in)"),
-    "timetable": (timetable(["B.Tech", "Diploma", "MBA", "MCA", "B.Pharm"]), "slow", "timetable", "Time table"),
+    "timetable": (timetable(["B.Tech", "Diploma", "MBA", "MCA", "B.Pharm"]), "fast", "timetable", "Time table"),
     "syllabus":  (scheme(["B.Tech"]), "slow", "syllabus", "Syllabus / scheme"),
     "forms":     (link_page("Exam/DownloadForms.aspx"), "daily", "forms", "Download forms"),
     "ordinance": (link_page("AboutRGTU/frm_ViewOrdinance.aspx"), "daily", "rules", "Ordinance"),
