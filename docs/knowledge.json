@@ -1,5 +1,50 @@
 [
  {
+  "id": "0b42f5050bdd",
+  "title": "B.Tech: Revised Time Table B.Tech and B.Tech WP VII Semester Examination Session DEC 2026",
+  "source": "timetable",
+  "category": "timetable",
+  "first_seen": "2026-12-15T01:24:07+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=CDN/PubContent/TT/Btech and Btech wp VII141226040217.pdf",
+  "page": "https://www.rgpv.ac.in/Uni/frm_ViewTT.aspx?id=$%25",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/0b42f5050bdd.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 8,
+   "file_id": "BQACAgUAAxkDAAMIayBJhhknei-6nBB3lrTqjV2smQQAAgwnAAIQQAFVOsbiA7c1RxQ9BA"
+  }
+ },
+ {
+  "id": "b2bc3058aefb",
+  "title": "ACADEMIC CALENDER FOR DIPLOMA PHARMACY SECOND YEAR.",
+  "source": "diploma",
+  "category": "calendar",
+  "first_seen": "2026-12-15T01:23:28+05:30",
+  "old": false,
+  "official_url": "https://www.rgpvdiploma.in/Advertisement_Forms/frm_download_file_New.aspx?Filepath=Advertisement/AcademicCalander_P02141226125815.pdf",
+  "page": "https://www.rgpvdiploma.in/",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/b2bc3058aefb.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 7,
+   "file_id": "BQACAgUAAxkDAAMHayBJglvzbtZItXlOlAitJG3WfY0AAgsnAAIQQAFVwNBH78cxEMY9BA"
+  }
+ },
+ {
+  "id": "47ae276505e4",
+  "title": "Exam Forms of Diploma Engineering December 2026 are live. Last Date without Late fee is 28 December 2026.",
+  "source": "diploma",
+  "category": "exam",
+  "first_seen": "2026-12-15T01:23:28+05:30",
+  "old": false,
+  "page": "https://www.rgpvdiploma.in/",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 6
+  }
+ },
+ {
   "id": "09149b9d3bb0",
   "title": "Affidavit of AICTE regarding Anti Ragging",
   "source": "welfare",

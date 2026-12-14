@@ -1,6 +1,67 @@
 {
   "notices": [
     {
+      "id": "0b42f5050bdd",
+      "source": "timetable",
+      "label": "Time table",
+      "title": "B.Tech: Revised Time Table B.Tech and B.Tech WP VII Semester Examination Session DEC 2026",
+      "category": "timetable",
+      "first_seen": "2026-12-15T01:24:07+05:30",
+      "order": 0,
+      "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=CDN/PubContent/TT/Btech and Btech wp VII141226040217.pdf",
+      "link": "https://www.rgpv.ac.in/Uni/frm_ViewTT.aspx?id=$%25",
+      "file": "files/0b42f5050bdd.pdf",
+      "sha256": "ec4603950baac99188210284e9c81d823b5e93eadfb8ec3510b6fef1459fe2e2",
+      "alerted": true,
+      "important": true,
+      "text_checked": true,
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 8,
+        "file_id": "BQACAgUAAxkDAAMIayBJhhknei-6nBB3lrTqjV2smQQAAgwnAAIQQAFVOsbiA7c1RxQ9BA"
+      }
+    },
+    {
+      "id": "b2bc3058aefb",
+      "source": "diploma",
+      "label": "Diploma (rgpvdiploma.in)",
+      "title": "ACADEMIC CALENDER FOR DIPLOMA PHARMACY SECOND YEAR.",
+      "category": "calendar",
+      "first_seen": "2026-12-15T01:23:28+05:30",
+      "order": 1,
+      "official_url": "https://www.rgpvdiploma.in/Advertisement_Forms/frm_download_file_New.aspx?Filepath=Advertisement/AcademicCalander_P02141226125815.pdf",
+      "link": "https://www.rgpvdiploma.in/",
+      "file": "files/b2bc3058aefb.pdf",
+      "sha256": "9e284419edb2c91d18c3e78e5d9baa09c9a9e5dd17dd1303c4d9b3fa01253188",
+      "alerted": true,
+      "important": true,
+      "text_checked": true,
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 7,
+        "file_id": "BQACAgUAAxkDAAMHayBJglvzbtZItXlOlAitJG3WfY0AAgsnAAIQQAFVwNBH78cxEMY9BA"
+      }
+    },
+    {
+      "id": "47ae276505e4",
+      "source": "diploma",
+      "label": "Diploma (rgpvdiploma.in)",
+      "title": "Exam Forms of Diploma Engineering December 2026 are live. Last Date without Late fee is 28 December 2026.",
+      "category": "exam",
+      "first_seen": "2026-12-15T01:23:28+05:30",
+      "order": 0,
+      "official_url": null,
+      "link": "https://www.rgpvdiploma.in/",
+      "file": null,
+      "sha256": null,
+      "alerted": true,
+      "important": true,
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 6
+      }
+    },
+    {
       "id": "09149b9d3bb0",
       "source": "welfare",
       "label": "Student welfare",
@@ -11571,5 +11632,18 @@
     "syllabus",
     "timetable",
     "welfare"
-  ]
+  ],
+  "last_check": {
+    "home": "2026-12-15T01:23:19+05:30",
+    "calendar": "2026-12-15T01:23:22+05:30",
+    "results": "2026-12-15T01:23:24+05:30",
+    "diploma": "2026-12-15T01:23:28+05:30",
+    "timetable": "2026-12-15T01:24:07+05:30",
+    "syllabus": "2026-12-15T01:24:24+05:30",
+    "forms": "2026-12-15T01:24:26+05:30",
+    "ordinance": "2026-12-15T01:24:29+05:30",
+    "fees": "2026-12-15T01:24:32+05:30",
+    "admission": "2026-12-15T01:24:35+05:30",
+    "welfare": "2026-12-15T01:24:38+05:30"
+  }
 }
