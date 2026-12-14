@@ -38,6 +38,12 @@ usable anywhere (website, Telegram, WhatsApp, a support bot, reels). Free where 
   - `video: {status: "pending", angle}` on reel-worthy items
 
 ## Paused
+- **On 2026-12-14 the user asked for Telegram alerts only; everything else waits.** Paused: Claude notes
+  (ANTHROPIC_API_KEY env commented out), knowledge database build and release (BUILD_KB_DB), GitHub
+  issues (GITHUB_NOTIFY), PDF archive. notices.json, kb/*.txt and files/ are still saved, because
+  telegram_agent/updater.py reads them.
+- **GitHub schedule is unreliable:** 2 scheduled runs in the first 36 hours (2026-12-13 11:53 and
+  2026-12-14 03:21 UTC).
 - **PDF archive** to the private channel "RGPV Database" (id in secret TELEGRAM_ARCHIVE_CHAT_ID):
   paused by the user on 2026-12-13 after 20 of 103 PDFs were sent. Restart by uncommenting the env
   line in watch.yml.

@@ -461,6 +461,8 @@ def save_state(state):
     # The feed only lists real news, not the first-check backlog.
     write_feed([n for n in state["notices"] if not n.get("backlog")])
     write_knowledge(state["notices"])
+    if os.environ.get("BUILD_KB_DB") != "1":  # paused by the owner; `python kbdb.py` still works by hand
+        return
     try:
         import kbdb
         kbdb.build(state["notices"])
