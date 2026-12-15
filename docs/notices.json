@@ -1,6 +1,48 @@
 {
   "notices": [
     {
+      "id": "7041f7455d59",
+      "source": "diploma",
+      "label": "Diploma (rgpvdiploma.in)",
+      "title": "Regarding Affiliation for the Year 2027-28.",
+      "category": "admission",
+      "first_seen": "2026-12-15T20:26:08+05:30",
+      "order": 1,
+      "official_url": "https://www.rgpvdiploma.in/Advertisement_Forms/frm_download_file_New.aspx?Filepath=Advertisement/affi2151226034441.pdf",
+      "link": "https://www.rgpvdiploma.in/",
+      "file": "files/7041f7455d59.pdf",
+      "sha256": "fb8f0b1b48021984f49c688acdda415fbecb5ccc924cb34177a805cc88adc6cd",
+      "alerted": true,
+      "important": true,
+      "text_checked": true,
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 10,
+        "file_id": "BQACAgUAAxkDAAMKayFVQ-KqKDWEunweE2HetXII-TEAAr4lAAIQQAlVPrwS6PTBzuc9BA"
+      }
+    },
+    {
+      "id": "208566735fe5",
+      "source": "diploma",
+      "label": "Diploma (rgpvdiploma.in)",
+      "title": "Regarding Affiliation for the Year 2027-28.",
+      "category": "admission",
+      "first_seen": "2026-12-15T20:26:08+05:30",
+      "order": 0,
+      "official_url": "https://www.rgpvdiploma.in/Advertisement_Forms/frm_download_file_New.aspx?Filepath=Advertisement/affi1151226034420.pdf",
+      "link": "https://www.rgpvdiploma.in/",
+      "file": "files/208566735fe5.pdf",
+      "sha256": "efc04c18879e0719f619d76f4eee790844bcc4da0b78d4ffc5a85981c1aecc96",
+      "alerted": true,
+      "important": true,
+      "text_checked": true,
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 9,
+        "file_id": "BQACAgUAAxkDAAMJayFVPzvpV65X7trgeGl3Z0KtS2QAAr0lAAIQQAlVsHYWhTZGTyM9BA"
+      }
+    },
+    {
       "id": "0b42f5050bdd",
       "source": "timetable",
       "label": "Time table",
@@ -11634,12 +11676,12 @@
     "welfare"
   ],
   "last_check": {
-    "home": "2026-12-15T01:23:19+05:30",
-    "calendar": "2026-12-15T01:23:22+05:30",
-    "results": "2026-12-15T01:23:24+05:30",
-    "diploma": "2026-12-15T01:23:28+05:30",
-    "timetable": "2026-12-15T01:24:07+05:30",
-    "syllabus": "2026-12-15T01:24:24+05:30",
+    "home": "2026-12-15T20:25:59+05:30",
+    "calendar": "2026-12-15T20:26:02+05:30",
+    "results": "2026-12-15T20:26:04+05:30",
+    "diploma": "2026-12-15T20:26:08+05:30",
+    "timetable": "2026-12-15T20:26:50+05:30",
+    "syllabus": "2026-12-15T20:27:00+05:30",
     "forms": "2026-12-15T01:24:26+05:30",
     "ordinance": "2026-12-15T01:24:29+05:30",
     "fees": "2026-12-15T01:24:32+05:30",

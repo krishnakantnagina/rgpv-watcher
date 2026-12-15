@@ -1,5 +1,37 @@
 [
  {
+  "id": "7041f7455d59",
+  "title": "Regarding Affiliation for the Year 2027-28.",
+  "source": "diploma",
+  "category": "admission",
+  "first_seen": "2026-12-15T20:26:08+05:30",
+  "old": false,
+  "official_url": "https://www.rgpvdiploma.in/Advertisement_Forms/frm_download_file_New.aspx?Filepath=Advertisement/affi2151226034441.pdf",
+  "page": "https://www.rgpvdiploma.in/",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/7041f7455d59.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 10,
+   "file_id": "BQACAgUAAxkDAAMKayFVQ-KqKDWEunweE2HetXII-TEAAr4lAAIQQAlVPrwS6PTBzuc9BA"
+  }
+ },
+ {
+  "id": "208566735fe5",
+  "title": "Regarding Affiliation for the Year 2027-28.",
+  "source": "diploma",
+  "category": "admission",
+  "first_seen": "2026-12-15T20:26:08+05:30",
+  "old": false,
+  "official_url": "https://www.rgpvdiploma.in/Advertisement_Forms/frm_download_file_New.aspx?Filepath=Advertisement/affi1151226034420.pdf",
+  "page": "https://www.rgpvdiploma.in/",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/208566735fe5.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 9,
+   "file_id": "BQACAgUAAxkDAAMJayFVPzvpV65X7trgeGl3Z0KtS2QAAr0lAAIQQAlVsHYWhTZGTyM9BA"
+  }
+ },
+ {
   "id": "0b42f5050bdd",
   "title": "B.Tech: Revised Time Table B.Tech and B.Tech WP VII Semester Examination Session DEC 2026",
   "source": "timetable",
