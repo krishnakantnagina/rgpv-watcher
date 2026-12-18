@@ -1,6 +1,49 @@
 {
   "notices": [
     {
+      "id": "ba4a64b4e00b",
+      "source": "diploma",
+      "label": "Diploma (rgpvdiploma.in)",
+      "title": "Academic Calendar For Diploma Pharmacy 2nd year 2026-2027.",
+      "category": "calendar",
+      "first_seen": "2026-12-18T18:43:29+05:30",
+      "order": 0,
+      "official_url": "https://www.rgpvdiploma.in/pdf/AcademicCalanderPharmacy2Year.pdf",
+      "link": null,
+      "file": "files/ba4a64b4e00b.pdf",
+      "sha256": "9e284419edb2c91d18c3e78e5d9baa09c9a9e5dd17dd1303c4d9b3fa01253188",
+      "alerted": true,
+      "important": true,
+      "text_checked": true,
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 12,
+        "file_id": "BQACAgUAAxkDAAMMayUxqjrn9B_c_7_VwXYIGnkAAUugAALwIAACGcwpVboBxCTCf4taPQQ"
+      }
+    },
+    {
+      "id": "0cce6772bc19",
+      "source": "home",
+      "label": "Notice",
+      "title": "Regarding UTDs Time Table B.Tech VII Semester Examination Session DEC 2026",
+      "category": "timetable",
+      "first_seen": "2026-12-18T18:43:14+05:30",
+      "order": 0,
+      "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=/CDN/PubContent/Advertisement/Btech VII181226033331.pdf",
+      "link": null,
+      "file": "files/0cce6772bc19.pdf",
+      "sha256": "d9195079ad92d5209320f42c35fe8d271600b8f188d36ea5da0fff1aa7ff6ad1",
+      "alerted": true,
+      "important": true,
+      "text_checked": true,
+      "text_file": "kb/0cce6772bc19.txt",
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 11,
+        "file_id": "BQACAgUAAxkDAAMLayUxp4nqVtmxxUljEfG-7-M3VmIAAu8gAAIZzClVH5DE4AZvBzg9BA"
+      }
+    },
+    {
       "id": "7041f7455d59",
       "source": "diploma",
       "label": "Diploma (rgpvdiploma.in)",
@@ -11676,12 +11719,12 @@
     "welfare"
   ],
   "last_check": {
-    "home": "2026-12-18T11:56:54+05:30",
-    "calendar": "2026-12-18T11:56:57+05:30",
-    "results": "2026-12-18T11:56:59+05:30",
-    "diploma": "2026-12-18T11:57:03+05:30",
-    "timetable": "2026-12-18T11:57:33+05:30",
-    "syllabus": "2026-12-18T11:57:44+05:30",
+    "home": "2026-12-18T18:43:14+05:30",
+    "calendar": "2026-12-18T18:43:23+05:30",
+    "results": "2026-12-18T18:43:25+05:30",
+    "diploma": "2026-12-18T18:43:29+05:30",
+    "timetable": "2026-12-18T18:44:02+05:30",
+    "syllabus": "2026-12-18T18:44:12+05:30",
     "forms": "2026-12-18T11:57:45+05:30",
     "ordinance": "2026-12-18T11:57:49+05:30",
     "fees": "2026-12-18T11:57:51+05:30",

@@ -1,5 +1,36 @@
 [
  {
+  "id": "ba4a64b4e00b",
+  "title": "Academic Calendar For Diploma Pharmacy 2nd year 2026-2027.",
+  "source": "diploma",
+  "category": "calendar",
+  "first_seen": "2026-12-18T18:43:29+05:30",
+  "old": false,
+  "official_url": "https://www.rgpvdiploma.in/pdf/AcademicCalanderPharmacy2Year.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/ba4a64b4e00b.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 12,
+   "file_id": "BQACAgUAAxkDAAMMayUxqjrn9B_c_7_VwXYIGnkAAUugAALwIAACGcwpVboBxCTCf4taPQQ"
+  }
+ },
+ {
+  "id": "0cce6772bc19",
+  "title": "Regarding UTDs Time Table B.Tech VII Semester Examination Session DEC 2026",
+  "source": "home",
+  "category": "timetable",
+  "first_seen": "2026-12-18T18:43:14+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=/CDN/PubContent/Advertisement/Btech VII181226033331.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/0cce6772bc19.pdf",
+  "text_url": "https://krishnakantnagina.github.io/rgpv-watcher/kb/0cce6772bc19.txt",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 11,
+   "file_id": "BQACAgUAAxkDAAMLayUxp4nqVtmxxUljEfG-7-M3VmIAAu8gAAIZzClVH5DE4AZvBzg9BA"
+  }
+ },
+ {
   "id": "7041f7455d59",
   "title": "Regarding Affiliation for the Year 2027-28.",
   "source": "diploma",
