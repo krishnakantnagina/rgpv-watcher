@@ -1,5 +1,216 @@
 [
  {
+  "id": "72f4ce65bdc2",
+  "title": "Remaining revaluation result of Diploma Engineering May-June 2026 declared.",
+  "source": "diploma",
+  "category": "result",
+  "first_seen": "2026-12-22T16:58:58+05:30",
+  "old": false,
+  "page": "https://www.rgpvdiploma.in/",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 28
+  }
+ },
+ {
+  "id": "239dfbf0f009",
+  "title": "Apply for Hostel",
+  "source": "calendar",
+  "category": "calendar",
+  "first_seen": "2026-12-22T16:58:16+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/PDF/Admissions/hostel_application_form_enclosure_1_.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/239dfbf0f009.pdf",
+  "text_url": "https://krishnakantnagina.github.io/rgpv-watcher/kb/239dfbf0f009.txt",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 27,
+   "file_id": "BQACAgUAAxkDAAMbaypfSXnhhl-7RRJ-lr2go4vrQ7MAAjMpAAI8tVBVoGtId56-ixQ9BA"
+  }
+ },
+ {
+  "id": "9bf62f4e8787",
+  "title": "Anti-Ragging link",
+  "source": "calendar",
+  "category": "calendar",
+  "first_seen": "2026-12-22T16:58:16+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/PDF/RaggingNew.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/9bf62f4e8787.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 26,
+   "file_id": "BQACAgUAAxkDAAMaaypfR-VS8twoBX6bWeFCOgOmYNwAAjIpAAI8tVBVvHSYlHkOpMM9BA"
+  }
+ },
+ {
+  "id": "c7f60fd318d5",
+  "title": "Sports Activities link",
+  "source": "calendar",
+  "category": "calendar",
+  "first_seen": "2026-12-22T16:58:16+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/PDF/SportsActivities.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/c7f60fd318d5.pdf",
+  "text_url": "https://krishnakantnagina.github.io/rgpv-watcher/kb/c7f60fd318d5.txt",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 25,
+   "file_id": "BQACAgUAAxkDAAMZaypfRHibIdzIKSHAwdG7SoHkxbwAAjEpAAI8tVBVKZs2-bBsTok9BA"
+  }
+ },
+ {
+  "id": "ad6d13eb7845",
+  "title": "Executive Council",
+  "source": "calendar",
+  "category": "calendar",
+  "first_seen": "2026-12-22T16:58:16+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/PDF/Governance/List_of_EC_Members_14_06_2022_For_Reg_Office.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 24
+  }
+ },
+ {
+  "id": "a53872649a87",
+  "title": "Academic Council",
+  "source": "calendar",
+  "category": "calendar",
+  "first_seen": "2026-12-22T16:58:16+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/PDF/Governance/Academic_Council_Members_Updayed_02March2021.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 23
+  }
+ },
+ {
+  "id": "6f9edd115a09",
+  "title": "Research Advisory Council/committee",
+  "source": "calendar",
+  "category": "calendar",
+  "first_seen": "2026-12-22T16:58:16+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/PDF/Governance/RGPV_RAC_Commitee.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/6f9edd115a09.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 22,
+   "file_id": "BQACAgUAAxkDAAMWaypfOh2z1mpo_V6sA9_y5v2GTuUAAjApAAI8tVBV8Qx4zX9sjxI9BA"
+  }
+ },
+ {
+  "id": "f6d51a2e67c7",
+  "title": "I.C.C.COMMITTEE",
+  "source": "calendar",
+  "category": "calendar",
+  "first_seen": "2026-12-22T16:58:16+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/PDF/I_C_C_COMMITTEE.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/f6d51a2e67c7.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 21,
+   "file_id": "BQACAgUAAxkDAAMVaypfOE5WliMQ1aoCGfjkTRcQr2IAAi8pAAI8tVBVCYhVmmCADr49BA"
+  }
+ },
+ {
+  "id": "03d80f770727",
+  "title": "IPR Policy",
+  "source": "calendar",
+  "category": "calendar",
+  "first_seen": "2026-12-22T16:58:16+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/PDF/RGPV_IPR_Policy.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/03d80f770727.pdf",
+  "text_url": "https://krishnakantnagina.github.io/rgpv-watcher/kb/03d80f770727.txt",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 20,
+   "file_id": "BQACAgUAAxkDAAMUaypfNa8hGezrbgABt9RYVBiaTMixAAIuKQACPLVQVTDJCUTNKi8vPQQ"
+  }
+ },
+ {
+  "id": "cca94f83b468",
+  "title": "Anvikshna (Grant-in-Aid Minor Research Project)",
+  "source": "calendar",
+  "category": "calendar",
+  "first_seen": "2026-12-22T16:58:16+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/PDF/Innovations-Research/AnvikshanaUpdated%201.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/cca94f83b468.pdf",
+  "text_url": "https://krishnakantnagina.github.io/rgpv-watcher/kb/cca94f83b468.txt",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 19,
+   "file_id": "BQACAgUAAxkDAAMTaypfMy-rw7hgFb4YP-4Iqy_biIwAAi0pAAI8tVBVMtbaWGJjyvY9BA"
+  }
+ },
+ {
+  "id": "64a0b2f61638",
+  "title": "RGPV Best Project",
+  "source": "calendar",
+  "category": "calendar",
+  "first_seen": "2026-12-22T16:58:16+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/PDF/Innovations-Research/RGPV_BEST_PROJECT_updated%201.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/64a0b2f61638.pdf",
+  "text_url": "https://krishnakantnagina.github.io/rgpv-watcher/kb/64a0b2f61638.txt",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 18,
+   "file_id": "BQACAgUAAxkDAAMSaypfMJT8n0CTS0-AGJk3YNHHIJgAAiwpAAI8tVBVqu6c_6ElqX09BA"
+  }
+ },
+ {
+  "id": "225164ce1190",
+  "title": "RGPV Best Paper",
+  "source": "calendar",
+  "category": "calendar",
+  "first_seen": "2026-12-22T16:58:16+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/PDF/RGPV_BEST_PAPER_updated%201.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/225164ce1190.pdf",
+  "text_url": "https://krishnakantnagina.github.io/rgpv-watcher/kb/225164ce1190.txt",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 17,
+   "file_id": "BQACAgUAAxkDAAMRaypfLd0QnJ0cS4auFaapEebUeB0AAispAAI8tVBVUo_UUYkHGn49BA"
+  }
+ },
+ {
+  "id": "8d0361c75754",
+  "title": "Adjunct Faculty",
+  "source": "calendar",
+  "category": "calendar",
+  "first_seen": "2026-12-22T16:58:16+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/PDF/Innovations-Research/Adjunct_Faculty_RGPV_Bhopal.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/8d0361c75754.pdf",
+  "text_url": "https://krishnakantnagina.github.io/rgpv-watcher/kb/8d0361c75754.txt",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 16,
+   "file_id": "BQACAgUAAxkDAAMQaypfKy0hwBr5fbwBuHFA7Du5ywcAAiopAAI8tVBVd9RvEwlGpg49BA"
+  }
+ },
+ {
+  "id": "4ace06661ae0",
+  "title": "Regarding Online Affiliation form Link for the academic Session 2027-28",
+  "source": "home",
+  "category": "admission",
+  "first_seen": "2026-12-22T16:58:07+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=/CDN/PubContent/Advertisement/Online Affiliation form 2027-28221226122155.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/4ace06661ae0.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 15,
+   "file_id": "BQACAgUAAxkDAAMPaypfKWhCfGyt3j2rTXxCc7BiHMYAAikpAAI8tVBVb-f2TBhjN1Y9BA"
+  }
+ },
+ {
   "id": "f6d54f05aea4",
   "title": "Grievances, regarding any question(s) or the corresponding answers in the question paper of the Ph.D. Entrance Examination-2026, may be submitted on email phdentrance@rgpv.ac.in till 23th December 2026",
   "source": "home",
