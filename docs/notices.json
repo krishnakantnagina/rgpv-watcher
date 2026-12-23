@@ -1,6 +1,28 @@
 {
   "notices": [
     {
+      "id": "79822b6f143a",
+      "source": "home",
+      "label": "Notice",
+      "title": "University Teaching Department - The examination timing has been revised Previous Timing 11 AM to 02 PM. New Timing - 12 PM to 03 PM for BTech 7 Sem Examinations",
+      "category": "exam",
+      "first_seen": "2026-12-23T23:08:10+05:30",
+      "order": 0,
+      "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=/CDN/PubContent/Advertisement/BT7_revised231226053141.pdf",
+      "link": null,
+      "file": "files/79822b6f143a.pdf",
+      "sha256": "dbf1b7316bf73117216e6988ef850e787495fec1946e1cdffed5c44ec71f5e61",
+      "alerted": true,
+      "important": true,
+      "text_checked": true,
+      "text_file": "kb/79822b6f143a.txt",
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 46,
+        "file_id": "BQACAgUAAxkDAAMuaywHOp4SWv4qoherxsJqGh455VUAAt8kAALsZWFVZakQ_w_hwS89BA"
+      }
+    },
+    {
       "id": "7fc1a2331c94",
       "source": "diploma",
       "label": "Diploma (rgpvdiploma.in)",
@@ -13129,12 +13151,12 @@
     "welfare"
   ],
   "last_check": {
-    "home": "2026-12-23T16:10:46+05:30",
-    "calendar": "2026-12-23T16:10:49+05:30",
-    "results": "2026-12-23T16:10:52+05:30",
-    "diploma": "2026-12-23T16:10:55+05:30",
-    "timetable": "2026-12-23T16:11:28+05:30",
-    "syllabus": "2026-12-23T16:11:38+05:30",
+    "home": "2026-12-23T23:08:10+05:30",
+    "calendar": "2026-12-23T23:08:19+05:30",
+    "results": "2026-12-23T23:08:21+05:30",
+    "diploma": "2026-12-23T23:08:25+05:30",
+    "timetable": "2026-12-23T23:08:55+05:30",
+    "syllabus": "2026-12-23T23:09:04+05:30",
     "forms": "2026-12-23T08:56:19+05:30",
     "ordinance": "2026-12-23T08:56:58+05:30",
     "fees": "2026-12-23T08:57:37+05:30",

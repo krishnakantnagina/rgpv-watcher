@@ -1,5 +1,21 @@
 [
  {
+  "id": "79822b6f143a",
+  "title": "University Teaching Department - The examination timing has been revised Previous Timing 11 AM to 02 PM. New Timing - 12 PM to 03 PM for BTech 7 Sem Examinations",
+  "source": "home",
+  "category": "exam",
+  "first_seen": "2026-12-23T23:08:10+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=/CDN/PubContent/Advertisement/BT7_revised231226053141.pdf",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/79822b6f143a.pdf",
+  "text_url": "https://krishnakantnagina.github.io/rgpv-watcher/kb/79822b6f143a.txt",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 46,
+   "file_id": "BQACAgUAAxkDAAMuaywHOp4SWv4qoherxsJqGh455VUAAt8kAALsZWFVZakQ_w_hwS89BA"
+  }
+ },
+ {
   "id": "7fc1a2331c94",
   "title": "Exam Forms of Diploma Engineering December 2026 are live. Last Date without Late fee is 05 January 2027.",
   "source": "diploma",
