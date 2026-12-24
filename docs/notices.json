@@ -1,6 +1,28 @@
 {
   "notices": [
     {
+      "id": "a130cdd88a8b",
+      "source": "home",
+      "label": "Notice",
+      "title": "Gentle Reminder-II Notice Regarding AISHE Survey 2025-26 Data Submission",
+      "category": "other",
+      "first_seen": "2026-12-24T22:17:39+05:30",
+      "order": 0,
+      "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=/CDN/PubContent/Advertisement/Reminder-II AISHE 2025-26241226044013.pdf",
+      "link": null,
+      "file": "files/a130cdd88a8b.pdf",
+      "sha256": "7acb59808ecdb68b6cdf8fd051fac3ece79f36d8210e4b6551264a13d2150bd5",
+      "alerted": true,
+      "important": false,
+      "text_checked": true,
+      "text_file": "kb/a130cdd88a8b.txt",
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 47,
+        "file_id": "BQACAgUAAxkDAAMvay1M5XajSXMh7J5NH4J7jccVeN4AAtgoAALsZWlV4HZqJSxm2Hc9BA"
+      }
+    },
+    {
       "id": "79822b6f143a",
       "source": "home",
       "label": "Notice",
@@ -13151,12 +13173,12 @@
     "welfare"
   ],
   "last_check": {
-    "home": "2026-12-24T14:59:43+05:30",
-    "calendar": "2026-12-24T14:59:45+05:30",
-    "results": "2026-12-24T14:59:48+05:30",
-    "diploma": "2026-12-24T14:59:51+05:30",
-    "timetable": "2026-12-24T15:00:21+05:30",
-    "syllabus": "2026-12-24T15:00:32+05:30",
+    "home": "2026-12-24T22:17:39+05:30",
+    "calendar": "2026-12-24T22:17:48+05:30",
+    "results": "2026-12-24T22:17:50+05:30",
+    "diploma": "2026-12-24T22:17:54+05:30",
+    "timetable": "2026-12-24T22:18:24+05:30",
+    "syllabus": "2026-12-24T22:18:34+05:30",
     "forms": "2026-12-24T08:15:41+05:30",
     "ordinance": "2026-12-24T08:15:44+05:30",
     "fees": "2026-12-24T08:15:47+05:30",
