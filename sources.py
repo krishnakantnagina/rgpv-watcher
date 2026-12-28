@@ -176,16 +176,34 @@ def link_page(path, base=RGPV, use_common=True):
     return fetch
 
 
-def timetable(programs):
+def program_labels(page: str, select: str) -> list:
+    """Every program in a dropdown, as shown (RGPV adds and renames programs)."""
+    body = re.search(r'<select name="' + re.escape(select) + r'"(.*?)</select>', page, re.S)
+    labels = []
+    for value, text in re.findall(r'<option[^>]*value="([^"]*)"[^>]*>(.*?)</option>', body.group(1) if body else "", re.S):
+        label = clean(text)
+        if value.strip() not in ("", "0", "-1") and label and not label.lower().startswith("select"):
+            labels.append(label)
+    return labels
+
+
+def timetable(programs=None, exclude=()):
+    """programs=None: every program in the page's dropdown except `exclude`."""
     def fetch(client, ctx):
         out = []
-        for prog in programs:
-            page = client.get_text(TT_PAGE)
-            sel = select_name(page, "drpProgram")
-            val = option_value(page, sel, prog) if sel else None
+        first = client.get_text(TT_PAGE)
+        sel = select_name(first, "drpProgram")
+        if not sel:
+            raise RuntimeError("timetable page: program list not found")
+        wanted = programs
+        if wanted is None:
+            skip = {e.lower() for e in exclude}
+            wanted = [p for p in program_labels(first, sel) if p.lower() not in skip]
+        for prog in wanted:
+            val = option_value(first, sel, prog)
             if not val:
                 raise RuntimeError(f"timetable page: program {prog!r} not found")
-            page = postback(client, TT_PAGE, page, sel, {sel: val})[0].decode("utf-8", "ignore")
+            page = postback(client, TT_PAGE, first, sel, {sel: val})[0].decode("utf-8", "ignore")
             grid = re.search(r'id="ContentPlaceHolder1_gvViewAct"(.*?)</table>', page, re.S)
             body = grid.group(1) if grid else ""
             items = []
@@ -245,12 +263,18 @@ def results(client, ctx):
 
 
 # name -> (fetch function, schedule, default category, label shown to people)
+TT_FAST = ["B.Tech", "B.Pharm.(PCI)", "B.Pharm", "Diploma", "MCA", "MCA Dual Degree", "MBA",
+           "MBA Integrated", "M.Tech.", "M.Pharm. PCI", "Pharm D."]
+
 SOURCES = {
     "home":      (home_notices, "fast", None, "Notice"),
     "calendar":  (link_page("Academics/frm_AcademicCalender.aspx"), "fast", "calendar", "Academic calendar"),
     "results":   (results, "fast", "result", "Results"),
     "diploma":   (link_page("", base=DIPLOMA, use_common=False), "fast", None, "Diploma (rgpvdiploma.in)"),
-    "timetable": (timetable(["B.Tech", "Diploma", "MBA", "MCA", "B.Pharm"]), "fast", "timetable", "Time table"),
+    # Fast: the big programs. RGPV files the B.Pharmacy exams under "B.Pharm.(PCI)", not "B.Pharm".
+    "timetable": (timetable(TT_FAST), "fast", "timetable", "Time table"),
+    # Every other program in RGPV's dropdown (M.Tech part time, Ph.D., B.Arch ...), every 2 hours.
+    "timetable_all": (timetable(None, exclude=TT_FAST), "slow", "timetable", "Time table (other programs)"),
     "syllabus":  (scheme(["B.Tech"]), "slow", "syllabus", "Syllabus / scheme"),
     "forms":     (link_page("Exam/DownloadForms.aspx"), "daily", "forms", "Download forms"),
     "ordinance": (link_page("AboutRGTU/frm_ViewOrdinance.aspx"), "daily", "rules", "Ordinance"),

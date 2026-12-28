@@ -6,8 +6,8 @@ admission), saves their files, sends Telegram alerts, and writes
 docs/notices.json + docs/feed.xml (served by GitHub Pages as a free API).
 
 Schedules (the GitHub workflow runs this every 10 min, when GitHub starts it):
-    fast   every run         homepage notices, calendar, results, diploma, timetables
-    slow   every 2 hours     syllabus
+    fast   every run         homepage notices, calendar, results, diploma, timetables (main programs)
+    slow   every 2 hours     syllabus, timetables of every other program
     daily  once a day (7 AM) forms, ordinance, fees, admission, welfare
 A source that has never been checked runs on the next run, whatever its schedule.
 
@@ -76,6 +76,21 @@ CATEGORIES = [  # for titles of notices; first match wins
     ("calendar", r"academic calend[ae]r"),
     ("sports", r"sports?|cultural|hockey|cricket|kho|basketball|competition|compitition|tournament"),
 ]
+# Telegram alerts only for exam matters (owner, 2026-12-28): exams, timetables (also revised),
+# revaluation, results, admit cards, last dates. Everything is still saved to the site/JSON/RSS.
+ALERT_SOURCES = {"timetable", "timetable_all", "results"}
+ALERT_WORDS = re.compile(
+    r"exam|time\s*-?\s*table|re-?\s*val|re-?\s*total|result|admit\s*-?\s*card|\badmit\b|hall\s*ticket|"
+    r"persuasion|challenge|mercy\s*attempt|entrance\s*test|supplementary|atkt|back\s*paper|answer\s*key|"
+    r"last\s*date|date\s*(is\s*)?extended|extension\s*of\s*(the\s*)?(last\s*)?date|"
+    r"परीक्षा|समय\s*सा?रणी|परिणाम|पुनर्मूल्यांकन|प्रवेश\s*पत्र|अंतिम\s*ति[थत]ि",
+    re.I)
+
+
+def wanted_alert(n) -> bool:
+    return n["source"] in ALERT_SOURCES or bool(ALERT_WORDS.search(n.get("title") or ""))
+
+
 IMPORTANT = {"timetable", "result", "exam", "admission", "scholarship", "syllabus", "calendar"}
 EMOJI = {"timetable": "🗓", "result": "📊", "exam": "📝", "admission": "🎓", "scholarship": "💰",
          "syllabus": "📚", "calendar": "📅", "forms": "📄", "rules": "📜", "sports": "🏅", "other": "📢"}
@@ -580,6 +595,10 @@ def main():
     for n in state["notices"]:  # free, local: pull text out of every saved PDF once
         extract_text(n)
     save_state(state)
+    all_new = to_alert
+    to_alert = [n for n in all_new if wanted_alert(n)]
+    if len(to_alert) < len(all_new):
+        log(f"not alerted (not exam-related, saved only): {len(all_new) - len(to_alert)}")
     if to_alert and not args.dry_run:
         for n in to_alert[:MAX_ALERTS]:
             enrich_item(n)
@@ -632,12 +651,12 @@ def main():
         log(f"archive: {done} files sent, {left} still to send")
         save_state(state)
 
-    log(f"done: {client.count} requests to RGPV, {len(to_alert)} new, failed: {', '.join(failures) or 'none'}")
+    log(f"done: {client.count} requests to RGPV, {len(all_new)} new ({len(to_alert)} alerted), failed: {', '.join(failures) or 'none'}")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a", encoding="utf-8") as fh:
-            fh.write(f"new_count={len(to_alert)}\n")
-            fh.write(f"important_count={sum(n['important'] for n in to_alert)}\n")
+            fh.write(f"new_count={len(all_new)}\n")
+            fh.write(f"important_count={sum(n['important'] for n in all_new)}\n")
     # A failed source is only logged: a red run makes GitHub send an email, and RGPV
     # often refuses a request for a few minutes. The next run 5 minutes later tries again.
     if failures:
