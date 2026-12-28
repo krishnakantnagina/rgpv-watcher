@@ -1,5 +1,62 @@
 [
  {
+  "id": "cf59d5eca1be",
+  "title": "MCA 2 Year: Time Table Bridge Course Examination Session MAY 2026",
+  "source": "timetable_all",
+  "category": "timetable",
+  "first_seen": "2026-12-28T16:53:10+05:30",
+  "old": true,
+  "page": "https://www.rgpv.ac.in/Uni/frm_ViewTT.aspx?id=$%25"
+ },
+ {
+  "id": "12f9f9c20cf2",
+  "title": "B.Pharm.(PCI): Revised Time Table B.Pharm PCI VII Semester Examination Session DEC 2026",
+  "source": "timetable",
+  "category": "timetable",
+  "first_seen": "2026-12-28T16:52:04+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=CDN/PubContent/TT/bpharm pci VII141226035854.pdf",
+  "page": "https://www.rgpv.ac.in/Uni/frm_ViewTT.aspx?id=$%25",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/12f9f9c20cf2.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 50,
+   "file_id": "BQACAgUAAxkDAAMyazJGpqCDYR5nJLoyfAjLN7vr4EUAAuokAAKoMpFV8N0l71xyCZE9BA"
+  }
+ },
+ {
+  "id": "23c58ae56af9",
+  "title": "MCA Dual Degree: Revised Time Table MCA INT VII Semester Examination Session DEC 2026",
+  "source": "timetable",
+  "category": "timetable",
+  "first_seen": "2026-12-28T16:52:04+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=CDN/PubContent/TT/MCA INT VII to X141226040521.pdf",
+  "page": "https://www.rgpv.ac.in/Uni/frm_ViewTT.aspx?id=$%25",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/23c58ae56af9.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 49,
+   "file_id": "BQACAgUAAxkDAAMxazJGozcbBul-fHkQ8tw7DPqzav4AAukkAAKoMpFVmnRAlxz5GZ49BA"
+  }
+ },
+ {
+  "id": "e57d6ed8961d",
+  "title": "MBA Integrated: Revised Time Table MBA INT VII Semester Examination Session DEC 2026",
+  "source": "timetable",
+  "category": "timetable",
+  "first_seen": "2026-12-28T16:52:04+05:30",
+  "old": false,
+  "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=CDN/PubContent/TT/MBA INT VII to X141226040722.pdf",
+  "page": "https://www.rgpv.ac.in/Uni/frm_ViewTT.aspx?id=$%25",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/e57d6ed8961d.pdf",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 48,
+   "file_id": "BQACAgUAAxkDAAMwazJGoCrlLxAGrkTaQ8pD195QO1AAAugkAAKoMpFVn9Vct2_ED3c9BA"
+  }
+ },
+ {
   "id": "a130cdd88a8b",
   "title": "Gentle Reminder-II Notice Regarding AISHE Survey 2025-26 Data Submission",
   "source": "home",

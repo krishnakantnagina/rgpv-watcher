@@ -1,6 +1,85 @@
 {
   "notices": [
     {
+      "id": "cf59d5eca1be",
+      "source": "timetable_all",
+      "label": "Time table (other programs)",
+      "title": "MCA 2 Year: Time Table Bridge Course Examination Session MAY 2026",
+      "category": "timetable",
+      "first_seen": "2026-12-28T16:53:10+05:30",
+      "order": 0,
+      "official_url": null,
+      "link": "https://www.rgpv.ac.in/Uni/frm_ViewTT.aspx?id=$%25",
+      "file": null,
+      "sha256": null,
+      "alerted": false,
+      "important": true,
+      "backlog": true
+    },
+    {
+      "id": "12f9f9c20cf2",
+      "source": "timetable",
+      "label": "Time table",
+      "title": "B.Pharm.(PCI): Revised Time Table B.Pharm PCI VII Semester Examination Session DEC 2026",
+      "category": "timetable",
+      "first_seen": "2026-12-28T16:52:04+05:30",
+      "order": 2,
+      "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=CDN/PubContent/TT/bpharm pci VII141226035854.pdf",
+      "link": "https://www.rgpv.ac.in/Uni/frm_ViewTT.aspx?id=$%25",
+      "file": "files/12f9f9c20cf2.pdf",
+      "sha256": "c113665b17b9a7af19d7ccc06fdae1196abc679b4dd25a486666259ce10f1ea6",
+      "alerted": true,
+      "important": true,
+      "text_checked": true,
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 50,
+        "file_id": "BQACAgUAAxkDAAMyazJGpqCDYR5nJLoyfAjLN7vr4EUAAuokAAKoMpFV8N0l71xyCZE9BA"
+      }
+    },
+    {
+      "id": "23c58ae56af9",
+      "source": "timetable",
+      "label": "Time table",
+      "title": "MCA Dual Degree: Revised Time Table MCA INT VII Semester Examination Session DEC 2026",
+      "category": "timetable",
+      "first_seen": "2026-12-28T16:52:04+05:30",
+      "order": 1,
+      "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=CDN/PubContent/TT/MCA INT VII to X141226040521.pdf",
+      "link": "https://www.rgpv.ac.in/Uni/frm_ViewTT.aspx?id=$%25",
+      "file": "files/23c58ae56af9.pdf",
+      "sha256": "ca382f622fe1ea97d3a21e2179e859fd2536fd9b2246e143512d103dd2c45a23",
+      "alerted": true,
+      "important": true,
+      "text_checked": true,
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 49,
+        "file_id": "BQACAgUAAxkDAAMxazJGozcbBul-fHkQ8tw7DPqzav4AAukkAAKoMpFVmnRAlxz5GZ49BA"
+      }
+    },
+    {
+      "id": "e57d6ed8961d",
+      "source": "timetable",
+      "label": "Time table",
+      "title": "MBA Integrated: Revised Time Table MBA INT VII Semester Examination Session DEC 2026",
+      "category": "timetable",
+      "first_seen": "2026-12-28T16:52:04+05:30",
+      "order": 0,
+      "official_url": "https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=CDN/PubContent/TT/MBA INT VII to X141226040722.pdf",
+      "link": "https://www.rgpv.ac.in/Uni/frm_ViewTT.aspx?id=$%25",
+      "file": "files/e57d6ed8961d.pdf",
+      "sha256": "4cfec04a1e6c90b6b4a15bc4ea599ef5cf2c45dac0fbf00509749ee50b95b005",
+      "alerted": true,
+      "important": true,
+      "text_checked": true,
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 48,
+        "file_id": "BQACAgUAAxkDAAMwazJGoCrlLxAGrkTaQ8pD195QO1AAAugkAAKoMpFVn9Vct2_ED3c9BA"
+      }
+    },
+    {
       "id": "a130cdd88a8b",
       "source": "home",
       "label": "Notice",
@@ -13170,19 +13249,21 @@
     "results",
     "syllabus",
     "timetable",
+    "timetable_all",
     "welfare"
   ],
   "last_check": {
-    "home": "2026-12-28T15:43:05+05:30",
-    "calendar": "2026-12-28T15:43:08+05:30",
-    "results": "2026-12-28T15:43:10+05:30",
-    "diploma": "2026-12-28T15:43:14+05:30",
-    "timetable": "2026-12-28T15:43:44+05:30",
+    "home": "2026-12-28T16:51:19+05:30",
+    "calendar": "2026-12-28T16:51:22+05:30",
+    "results": "2026-12-28T16:51:24+05:30",
+    "diploma": "2026-12-28T16:51:28+05:30",
+    "timetable": "2026-12-28T16:52:04+05:30",
     "syllabus": "2026-12-28T15:43:54+05:30",
     "forms": "2026-12-28T08:57:27+05:30",
     "ordinance": "2026-12-28T08:57:31+05:30",
     "fees": "2026-12-28T08:57:33+05:30",
     "admission": "2026-12-28T08:57:36+05:30",
-    "welfare": "2026-12-28T08:57:39+05:30"
+    "welfare": "2026-12-28T08:57:39+05:30",
+    "timetable_all": "2026-12-28T16:53:10+05:30"
   }
 }
