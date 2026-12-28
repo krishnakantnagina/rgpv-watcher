@@ -2,7 +2,7 @@ name: Watch RGPV notices
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # every 10 min (backup; the main timer is cron-job.org calling "Run workflow")
+    - cron: "*/10 * * * *"   # backup only: GitHub runs this every 3-7 h; cron-job.org calls "Run workflow" every 10 min
   workflow_dispatch:         # "Run workflow" button for manual checks
     inputs:
       test_notify:
@@ -27,9 +27,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -57,8 +57,8 @@ jobs:
           git config user.name "rgpv-watcher"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs
-          if git diff --cached --quiet; then
-            echo "No changes"
+          if ! python needs_commit.py; then
+            echo "No changes worth a commit (only fast-source check times)"
           else
             git commit -m "Notices: ${{ steps.watch.outputs.new_count || 0 }} new"
             git pull --rebase -X ours -q || true
