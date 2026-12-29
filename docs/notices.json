@@ -1,6 +1,28 @@
 {
   "notices": [
     {
+      "id": "d3cdb0bd695d",
+      "source": "diploma",
+      "label": "Diploma (rgpvdiploma.in)",
+      "title": "Time table of Diploma Engineering Examinations Dec 2026.",
+      "category": "timetable",
+      "first_seen": "2026-12-29T12:51:20+05:30",
+      "order": 0,
+      "official_url": "https://www.rgpvdiploma.in/Advertisement_Forms/frm_download_file_New.aspx?Filepath=Advertisement/Timetable_merged291226125023.pdf",
+      "link": "https://www.rgpvdiploma.in/",
+      "file": "files/d3cdb0bd695d.pdf",
+      "sha256": "290b99808ee47b8eaab72c442044ae9278b4fb511c569fc713666315ee5e1179",
+      "alerted": true,
+      "important": true,
+      "text_checked": true,
+      "text_file": "kb/d3cdb0bd695d.txt",
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 51,
+        "file_id": "BQACAgUAAxkDAAMzazNf0hpSUbM8GMa8PujsQjEqKsoAAmQiAAKoMplVP-A1OB6RFPo9BA"
+      }
+    },
+    {
       "id": "cf59d5eca1be",
       "source": "timetable_all",
       "label": "Time table (other programs)",
@@ -13253,17 +13275,17 @@
     "welfare"
   ],
   "last_check": {
-    "home": "2026-12-29T11:51:12+05:30",
-    "calendar": "2026-12-29T11:51:14+05:30",
-    "results": "2026-12-29T11:51:17+05:30",
-    "diploma": "2026-12-29T11:51:20+05:30",
-    "timetable": "2026-12-29T11:51:56+05:30",
+    "home": "2026-12-29T12:51:11+05:30",
+    "calendar": "2026-12-29T12:51:14+05:30",
+    "results": "2026-12-29T12:51:16+05:30",
+    "diploma": "2026-12-29T12:51:20+05:30",
+    "timetable": "2026-12-29T12:52:02+05:30",
     "syllabus": "2026-12-29T11:52:07+05:30",
     "forms": "2026-12-29T07:02:19+05:30",
     "ordinance": "2026-12-29T07:02:22+05:30",
     "fees": "2026-12-29T07:02:24+05:30",
     "admission": "2026-12-29T07:02:27+05:30",
     "welfare": "2026-12-29T07:02:31+05:30",
-    "timetable_all": "2026-12-29T10:52:46+05:30"
+    "timetable_all": "2026-12-29T12:52:50+05:30"
   }
 }

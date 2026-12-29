@@ -1,5 +1,22 @@
 [
  {
+  "id": "d3cdb0bd695d",
+  "title": "Time table of Diploma Engineering Examinations Dec 2026.",
+  "source": "diploma",
+  "category": "timetable",
+  "first_seen": "2026-12-29T12:51:20+05:30",
+  "old": false,
+  "official_url": "https://www.rgpvdiploma.in/Advertisement_Forms/frm_download_file_New.aspx?Filepath=Advertisement/Timetable_merged291226125023.pdf",
+  "page": "https://www.rgpvdiploma.in/",
+  "file_url": "https://krishnakantnagina.github.io/rgpv-watcher/files/d3cdb0bd695d.pdf",
+  "text_url": "https://krishnakantnagina.github.io/rgpv-watcher/kb/d3cdb0bd695d.txt",
+  "telegram": {
+   "chat": "5902978732",
+   "message_id": 51,
+   "file_id": "BQACAgUAAxkDAAMzazNf0hpSUbM8GMa8PujsQjEqKsoAAmQiAAKoMplVP-A1OB6RFPo9BA"
+  }
+ },
+ {
   "id": "cf59d5eca1be",
   "title": "MCA 2 Year: Time Table Bridge Course Examination Session MAY 2026",
   "source": "timetable_all",
