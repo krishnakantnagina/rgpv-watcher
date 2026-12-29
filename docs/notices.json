@@ -1,6 +1,25 @@
 {
   "notices": [
     {
+      "id": "6b59fca745cc",
+      "source": "diploma",
+      "label": "Diploma (rgpvdiploma.in)",
+      "title": "Remaining revaluation result of Diploma Engineering May-June 2026 declared, Last Date to Apply Challenge is 31/12/2026.",
+      "category": "result",
+      "first_seen": "2026-12-29T15:11:16+05:30",
+      "order": 0,
+      "official_url": null,
+      "link": "https://www.rgpvdiploma.in/",
+      "file": null,
+      "sha256": null,
+      "alerted": true,
+      "important": true,
+      "tg_post": {
+        "chat": "5902978732",
+        "message_id": 52
+      }
+    },
+    {
       "id": "d3cdb0bd695d",
       "source": "diploma",
       "label": "Diploma (rgpvdiploma.in)",
@@ -13275,11 +13294,11 @@
     "welfare"
   ],
   "last_check": {
-    "home": "2026-12-29T14:47:57+05:30",
-    "calendar": "2026-12-29T14:48:00+05:30",
-    "results": "2026-12-29T14:48:03+05:30",
-    "diploma": "2026-12-29T14:49:52+05:30",
-    "timetable": "2026-12-29T14:50:26+05:30",
+    "home": "2026-12-29T15:11:07+05:30",
+    "calendar": "2026-12-29T15:11:10+05:30",
+    "results": "2026-12-29T15:11:12+05:30",
+    "diploma": "2026-12-29T15:11:16+05:30",
+    "timetable": "2026-12-29T15:11:55+05:30",
     "syllabus": "2026-12-29T13:52:07+05:30",
     "forms": "2026-12-29T07:02:19+05:30",
     "ordinance": "2026-12-29T07:02:22+05:30",
