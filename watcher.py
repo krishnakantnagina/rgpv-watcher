@@ -26,6 +26,7 @@ Usage:
 Needs: pypdf and anthropic (pip install -r requirements.txt). Python 3.9+.
 
 Env (GitHub secrets): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (public channel),
+TELEGRAM_EXTRA_CHAT_IDS (optional: more people or groups for the same alerts, comma-separated),
 TELEGRAM_ARCHIVE_CHAT_ID (private channel that keeps every file), ANTHROPIC_API_KEY.
 """
 from __future__ import annotations
@@ -225,6 +226,24 @@ def telegram_ready():
     return bool(os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"))
 
 
+def extra_chats():
+    """More chats that get every alert. Their ids are never logged or saved: this repo is public."""
+    main = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    ids = re.split(r"[\s,;]+", os.environ.get("TELEGRAM_EXTRA_CHAT_IDS", ""))
+    return [c for c in dict.fromkeys(ids) if c and c != main]
+
+
+def send_extra(send):
+    """Calls send(chat) for each extra chat. A failure never affects the owner's alert."""
+    for i, chat in enumerate(extra_chats(), 1):
+        try:
+            ok = send(chat)
+        except Exception:
+            ok = False
+        if not ok:
+            log(f"  telegram: extra chat {i} NOT sent (has this person pressed Start?)")
+
+
 def send_text(text, chat=None):
     return tg_call("sendMessage", {"chat_id": chat or os.environ["TELEGRAM_CHAT_ID"], "text": text,
                                    "parse_mode": "HTML", "disable_web_page_preview": "true"})
@@ -291,6 +310,7 @@ def alert(n):
     ref = sent_ref(chat, send_doc(chat, n, post_caption(n)))
     if ref:
         n["tg_post"] = ref
+    send_extra(lambda c: send_doc(c, n, post_caption(n)))
     return bool(ref)
 
 
@@ -625,8 +645,10 @@ def main():
             time.sleep(1)
         rest = to_alert[MAX_ALERTS:]
         if rest:
-            send_text(f"…and {len(rest)} more RGPV updates:\n" +
-                      "\n".join(f"• {html.escape(n['title'][:120])}" for n in rest[:40]))
+            more = (f"…and {len(rest)} more RGPV updates:\n" +
+                    "\n".join(f"• {html.escape(n['title'][:120])}" for n in rest[:40]))
+            send_text(more)
+            send_extra(lambda c: send_text(more, c))
         save_state(state)
     elif to_alert:
         log(f"{len(to_alert)} new items; Telegram {'skipped (dry run)' if args.dry_run else 'not set up'}")
@@ -720,6 +742,13 @@ def find_chat():
     if not chats:
         say(f"**No messages yet.** In Telegram open @{me.get('username')}, press Start, send `hi`, "
             "then run this again within a day.")
+        return 0
+    if telegram_ready():  # the run page is public, so names and ids go to the owner's chat only
+        lines = [f"<code>{cid}</code> - {html.escape(str(name))}" for cid, name in chats.items()]
+        if send_text("Chats that messaged this bot:\n" + "\n".join(lines)):
+            say(f"Found {len(chats)} chat(s). The ids were sent to your Telegram chat with the bot.")
+        else:
+            say("Found chats, but could not send the ids to your Telegram chat.")
         return 0
     for cid, name in chats.items():
         say(f"chat id `{cid}`  ->  {name}")
